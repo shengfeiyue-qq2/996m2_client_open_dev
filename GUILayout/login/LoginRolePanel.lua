@@ -83,14 +83,7 @@ function LoginRolePanel.main()
 
     LoginRolePanel._ui = GUI:ui_delegate(parent)
 
-    local screenW = SL:GetValue("SCREEN_WIDTH")
-    local screenH = SL:GetValue("SCREEN_HEIGHT")
-    local touchPanel = LoginRolePanel._ui.Panel_touch
-    GUI:setContentSize(touchPanel, screenW, screenH)
-
-    local panelBg = LoginRolePanel._ui.Panel_bg
-    GUI:setPosition(panelBg, screenW / 2, screenH / 2)
-    GUI:Layout_setBackGroundImage(panelBg, "res/private/login/bg_cjzy_02.jpg")
+    LoginRolePanel.OnAdapet()
 
     -- 
     LoginRolePanel._openJob = {GUIDefine.Job.FIGHTER, GUIDefine.Job.WIZZARD, GUIDefine.Job.TAOIST}
@@ -328,6 +321,19 @@ function LoginRolePanel.InitTradeShow()
     SL:OpenLoginTradeLockUI()
 end
 
+function LoginRolePanel.OnAdapet()
+    local screenW = SL:GetMetaValue("SCREEN_WIDTH")
+    local screenH = SL:GetMetaValue("SCREEN_HEIGHT")
+
+    local Panel_touch = LoginRolePanel._ui.Panel_touch
+    GUI:setContentSize(Panel_touch, screenW, screenH)
+
+    local Panel_bg = LoginRolePanel._ui.Panel_bg
+    GUI:setPosition(Panel_bg, screenW/2, screenH/2)
+    GUI:Layout_setBackGroundImage(Panel_bg, "res/private/login/bg_cjzy_02.jpg")
+    LoginRolePanel.OnUpdateRoles()
+end
+
 -- 更新角色信息 
 function LoginRolePanel.UpdateRolesShow()
     local roles = SL:GetValue("LOGIN_ROLE_DATAS")
@@ -347,6 +353,20 @@ end
 
 function LoginRolePanel.OnSelectRole(index, isInit)
     if LoginRolePanel._index == index and not isInit then
+        return
+    end
+
+    if LoginRolePanel._createUI then
+        GUI:removeFromParent(LoginRolePanel._createUI.nativeUI)
+        LoginRolePanel._createUI = nil
+        LoginRolePanel.ShowCreateRole()
+        return
+    end
+
+    if LoginRolePanel._restoreUI then
+        GUI:removeFromParent(LoginRolePanel._restoreUI.nativeUI)
+        LoginRolePanel._restoreUI = nil
+        LoginRolePanel.ShowRestoreUI()
         return
     end
 
@@ -711,6 +731,7 @@ function LoginRolePanel.LoadCreateRoleUI(parent)
 
     local screenW = SL:GetValue("SCREEN_WIDTH")
     local screenH = SL:GetValue("SCREEN_HEIGHT")
+    release_print("1111111111111", screenW, screenH)
 
     local rolePanel = GUI:getChildByName(parent, "Panel_role")
     GUI:setPosition(rolePanel, screenW / 2, screenH / 2)
@@ -1203,6 +1224,7 @@ function LoginRolePanel.OnCloseWin(id)
 end
 -------------------------------------------------------------------------
 function LoginRolePanel.RegisterEvent()
+    SL:RegisterLUAEvent(LUA_EVENT_WINDOW_CHANGE, "LoginRolePanel", LoginRolePanel.OnAdapet, LoginRolePanel._layer)
     SL:RegisterLUAEvent(LUA_EVENT_LOGIN_RAND_ROLE_NAME_REFRESH, "LoginRolePanel", LoginRolePanel.OnRandNameRefresh, LoginRolePanel._layer)
     SL:RegisterLUAEvent(LUA_EVENT_LOGIN_CREATE_ROLE_SUCCESS, "LoginRolePanel", LoginRolePanel.OnCreateRoleSuccess, LoginRolePanel._layer)
     SL:RegisterLUAEvent(LUA_EVENT_LOGIN_CREATE_ROLE_FAIL, "LoginRolePanel", LoginRolePanel.OnCreateRoleFail, LoginRolePanel._layer)
