@@ -54,6 +54,7 @@ function PlayerHeroFrame_Look_TradingBank.main()
             else
                 UIOperator:CloseTradePlyerUI()
                 SL:CloseTradingBankLookInfoUI()
+                GUI:removeAllChildren(PlayerHeroFrame_Look_TradingBank._parent)
             end 
         end)
     end

@@ -862,6 +862,11 @@ end
 -- 商城
 -- 打开商城界面
 function UIOperator:OpenStoreFrameUI(data)
+    local shiwan = SL:GetValue("BOX_TEST_PLAY")
+    if shiwan then
+        return
+    end
+    
     GUI:SetLayerOpenParam(data)
     GUI:Win_Open(UIConst.LUAFile.LUA_FILE_STORE_FRAME)
 end
