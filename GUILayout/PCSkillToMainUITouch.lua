@@ -67,7 +67,7 @@ function PCSkillToMainUI.GetIndexBySkillID(skillID)
 end
 
 -- 删除主界面技能按钮
-function PCSkillToMainUI.DelSkillToUI(skillID)
+function PCSkillToMainUI.OnDelSkillToUI(skillID)
     skillID = tonumber(skillID)
 	if not skillID then
 		return
@@ -79,7 +79,7 @@ function PCSkillToMainUI.DelSkillToUI(skillID)
 		PCSkillToMainUI._skillCells[skillID] = nil
 	end
 
-    PCSkillToMainUI.OnDelSkillToUI(skillID)
+    PCSkillToMainUI.DelSkillToUI(skillID)
 end
 
 -- 主界面添加技能按钮
@@ -143,7 +143,7 @@ function PCSkillToMainUI.AddSkillToUI(data)
 			if not scheduleID then
 				scheduleID = SL:scheduleOnce(sender, function()
 					if times >= 2 then -- 双击
-						PCSkillToMainUI.DelSkillToUI(skillID)
+						PCSkillToMainUI.OnDelSkillToUI(skillID)
 					else 
 						local config 	= SL:GetValue("SKILL_CONFIG", skillID)
 						local desc   	= (config and config.desc or "") .. "\\<双击从屏幕上删除/FCOLOR=250>"
@@ -170,7 +170,7 @@ function PCSkillToMainUI.AddSkillToUI(data)
 end
 
 -- 清空缓存数据
-function PCSkillToMainUI.OnDelSkillToUI(skillID)
+function PCSkillToMainUI.DelSkillToUI(skillID)
     local key = PCSkillToMainUI.GetIndexBySkillID(skillID)
     if not key then
         return
@@ -202,7 +202,7 @@ end
 
 -- 删除技能，更新技能栏
 function PCSkillToMainUI.OnSkillDelete(data)
-    PCSkillToMainUI.DelSkillToUI(data and data.MagicID)
+    PCSkillToMainUI.OnDelSkillToUI(data and data.MagicID)
 end
 
 -- 监听添加skill到UI

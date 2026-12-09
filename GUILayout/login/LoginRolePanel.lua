@@ -85,8 +85,6 @@ function LoginRolePanel.main()
 
     LoginRolePanel._ui = GUI:ui_delegate(parent)
 
-    LoginRolePanel.OnAdapet()
-
     -- 
     LoginRolePanel._openJob = {GUIDefine.Job.FIGHTER, GUIDefine.Job.WIZZARD, GUIDefine.Job.TAOIST}
     LoginRolePanel._multiJobData = {}
@@ -99,9 +97,9 @@ function LoginRolePanel.main()
         end
     end
 
+    LoginRolePanel.OnAdapet(true)
     LoginRolePanel.InitUI()
     LoginRolePanel.InitActButtonData()
-    LoginRolePanel.OnUpdateRoles(true)
     LoginRolePanel.RegisterEvent()
 end
 
@@ -323,7 +321,7 @@ function LoginRolePanel.InitTradeShow()
     SL:OpenLoginTradeLockUI()
 end
 
-function LoginRolePanel.OnAdapet()
+function LoginRolePanel.OnAdapet(isInit)
     local screenW = SL:GetMetaValue("SCREEN_WIDTH")
     local screenH = SL:GetMetaValue("SCREEN_HEIGHT")
 
@@ -333,7 +331,7 @@ function LoginRolePanel.OnAdapet()
     local Panel_bg = LoginRolePanel._ui.Panel_bg
     GUI:setPosition(Panel_bg, screenW/2, screenH/2)
     GUI:Layout_setBackGroundImage(Panel_bg, "res/private/login/bg_cjzy_02.jpg")
-    LoginRolePanel.OnUpdateRoles()
+    LoginRolePanel.OnUpdateRoles(isInit)
 end
 
 -- 更新角色信息 
