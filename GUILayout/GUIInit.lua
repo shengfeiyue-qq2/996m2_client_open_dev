@@ -1970,7 +1970,7 @@ end)
 local pathFindEffects = {}
 
 local function getPathFindEffectKey(animID, mapX, mapY)
-    return animID * 1000 + mapX * 100 + mapY
+    return animID * 4294967296 + mapX * 65536 + mapY
 end
 
 local function addPathFindEffectToMap(animID, mapX, mapY, dir)
@@ -1985,11 +1985,19 @@ local function addPathFindEffectToMap(animID, mapX, mapY, dir)
         GUI:addChild(sceneRoot, pathFindEffectRoot, 999)
     end
 
+    local key = getPathFindEffectKey(animID, mapX, mapY)
+    local oldEffect = pathFindEffects[key]
+    if oldEffect then
+        if not GUI:Widget_IsNull(oldEffect) then
+            GUI:removeFromParent(oldEffect)
+        end
+        pathFindEffects[key] = nil
+    end
+
     local wX, wY = SL:ConvertMapPos2WorldPos(mapX, mapY)
     local effect = GUI:Effect_Create(-1, string.format("pathFindEffect_%s_%s", mapX, mapY), wX, wY, 0, animID, 0, 0, dir or 0, 1, true)
     if effect then
         GUI:addChild(pathFindEffectRoot, effect)
-        local key = getPathFindEffectKey(animID, mapX, mapY)
         pathFindEffects[key] = effect
     end
 end
@@ -2049,7 +2057,7 @@ SL:RegisterLUAEvent(LUA_EVENT_MINIMAP_FIND_PATH, "GUIInit", function()
 end)
 
 local moveStepPos = {
-    [SLDefine.Direction.UP]             = {0, 1},
+    [SLDefine.Direction.UP]             = {0, -1},
     [SLDefine.Direction.RIGHT_UP]       = {1, -1},
     [SLDefine.Direction.RIGHT]          = {1, 0},
     [SLDefine.Direction.RIGHT_BOTTOM]   = {1, 1},
@@ -2096,5 +2104,9 @@ SL:RegisterLUAEvent(LUA_EVENT_PLAYER_ACTION_BEGIN, "GUIInit", function(data)
 end)    
 
 SL:RegisterLUAEvent(LUA_EVENT_AUTOMOVEEND, "GUIInit", function()
+    removeAllPathFindEffects()
+end)
+
+SL:RegisterLUAEvent(LUA_EVENT_MAP_INFO_CHANGE, "GUIInit", function()
     removeAllPathFindEffects()
 end)

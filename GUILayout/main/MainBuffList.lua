@@ -193,6 +193,7 @@ function MainBuffList.UpdateBuffCell(layout, data)
     GUI:setVisible(timeText, false)
     GUI:setVisible(olText, false)
 
+    GUI:stopAllActions(timeText)
     if data.param and data.param > 0 and data.id > 10000 then
         -- 时间
         GUI:setVisible(timeText, true)
@@ -214,7 +215,6 @@ function MainBuffList.UpdateBuffCell(layout, data)
                 GUI:setVisible(timeText, false)
             end
         end
-        GUI:stopAllActions(timeText)
         GUI:schedule(timeText, callback, 1)
         callback()
     end
@@ -238,7 +238,6 @@ function MainBuffList.OnFillContent(isAutoCol)
     end)
 
     MainBuffList._showBuffData = {}
-    MainBuffList._showBuffCount = #items
     local cellNum = 0
     for i = 1, #items do
         local v = items[i]
@@ -259,19 +258,26 @@ function MainBuffList.OnFillContent(isAutoCol)
             end
         end
     end
+    MainBuffList._showBuffCount = cellNum
 end
 
 -- 是否需要重新排序
 function MainBuffList.IsAutoSortBuff(data)
     local items = SL:GetValue("ACTOR_BUFF_DATA")
-    local isSortBuff = #items ~= MainBuffList._showBuffCount
-    for i, v in ipairs(items) do
-        if not MainBuffList._showBuffData[v.id] then
-            isSortBuff = true
-            break
+    local isSortBuff = false
+    local showCellNum = 0
+    for i = 1, #items do
+        local v = items[i]
+        if v.icon and string.len(v.icon) > 0 then
+            showCellNum = showCellNum + 1
+            if not MainBuffList._showBuffData[v.id] then
+                isSortBuff = true
+                return isSortBuff
+            end
+            MainBuffList._showBuffData[v.id] = v
         end
-        MainBuffList._showBuffData[v.id] = v
     end
+    isSortBuff = showCellNum ~= MainBuffList._showBuffCount
     return isSortBuff
 end
 
