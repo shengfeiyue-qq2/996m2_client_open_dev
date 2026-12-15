@@ -205,6 +205,31 @@ function TradingBankLookPlayerData.GetSkillByID(id)
     return TradingBankLookPlayerData._skills[id]
 end
 
+function TradingBankLookPlayerData.GetSkillIconRectPath(skillID, skillData)
+    local config = SL:GetValue("SKILL_CONFIG", skillID)
+    if not config then
+        local path = string.format("%s%s.png", global.MMO.PATH_RES_SKILL_ICON, "default")
+        if SL:IsRemoteFileExist(path) then
+            return path
+        end
+        return string.format("%s%s.jpg", global.MMO.PATH_RES_SKILL_ICON, "default")
+    end
+
+    if not skillData or not skillData.LevelUpIcon or skillData.LevelUpIcon <= 0 then
+        local path = string.format("%s%s.png", global.MMO.PATH_RES_SKILL_ICON, config.icon)
+        if SL:IsRemoteFileExist(path) then
+            return path
+        end
+        return string.format("%s%s.jpg", global.MMO.PATH_RES_SKILL_ICON, config.icon)
+    end
+
+    local path = string.format("%s%s_%s.png", global.MMO.PATH_RES_SKILL_ICON, config.icon, skillData.LevelUpIcon)
+    if SL:IsRemoteFileExist(path) then
+        return path
+    end
+    return string.format("%s%s_%s.jpg", global.MMO.PATH_RES_SKILL_ICON, config.icon, skillData.LevelUpIcon)
+end
+
 function TradingBankLookPlayerData.GetSkillTrainData(skillID)
     -- 技能等级>3的全部特殊处理下
     local maxStr = "-"

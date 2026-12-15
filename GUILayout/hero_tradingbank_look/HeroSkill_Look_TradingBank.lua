@@ -55,7 +55,12 @@ function HeroSkill_Look_TradingBank.UpdateSkillCell(skillID)
     end
     -- icon
     local contentSize = GUI:getContentSize(cell.Image_icon)
-    local iconPath   = SL:GetValue("SKILL_RECT_ICON_PATH", skillID) 
+    local iconPath
+    if type(TradingBankLookPlayerData.GetSkillIconRectPath) == "function" then
+        iconPath = TradingBankLookPlayerData.GetSkillIconRectPath(skillID, skill)
+    else
+        iconPath = SL:GetValue("SKILL_RECT_ICON_PATH", skillID)
+    end
     GUI:removeAllChildren(cell.Image_icon)
     local imageICON    = GUI:Image_Create(cell.Image_icon, "rectSkillIcon_"..skillID, contentSize.width / 2, contentSize.height / 2, iconPath)
     GUI:setIgnoreContentAdaptWithSize(imageICON,false)
