@@ -13,28 +13,28 @@ function ui.init(parent)
 	GUI:setTag(Image_bg, -1)
 
 	-- Create Text_name
-	local Text_name = GUI:Text_Create(Panel_cell, "Text_name", 82.00, 40.00, 16, "#ffffff", [[物品名称]])
+	local Text_name = GUI:Text_Create(Panel_cell, "Text_name", 78.00, 40.00, 16, "#ffffff", [[物品名称]])
 	GUI:setAnchorPoint(Text_name, 0.00, 0.50)
 	GUI:setTouchEnabled(Text_name, false)
 	GUI:setTag(Text_name, 100)
 	GUI:Text_enableOutline(Text_name, "#000000", 1)
 
 	-- Create Text_p_num
-	local Text_p_num = GUI:Text_Create(Panel_cell, "Text_p_num", 214.00, 40.00, 16, "#ffffff", [[数量]])
+	local Text_p_num = GUI:Text_Create(Panel_cell, "Text_p_num", 328.00, 40.00, 16, "#ffffff", [[组数量]])
 	GUI:setAnchorPoint(Text_p_num, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_p_num, false)
 	GUI:setTag(Text_p_num, 101)
 	GUI:Text_enableOutline(Text_p_num, "#000000", 1)
 
 	-- Create Text_single
-	local Text_single = GUI:Text_Create(Panel_cell, "Text_single", 309.00, 40.00, 16, "#ffffff", [[单价]])
+	local Text_single = GUI:Text_Create(Panel_cell, "Text_single", 178.00, 40.00, 16, "#ffffff", [[单价]])
 	GUI:setAnchorPoint(Text_single, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_single, false)
 	GUI:setTag(Text_single, 103)
 	GUI:Text_enableOutline(Text_single, "#000000", 1)
 
 	-- Create Text_total
-	local Text_total = GUI:Text_Create(Panel_cell, "Text_total", 408.00, 40.00, 16, "#ffffff", [[总价]])
+	local Text_total = GUI:Text_Create(Panel_cell, "Text_total", 408.00, 40.00, 16, "#ffffff", [[每组数量]])
 	GUI:setAnchorPoint(Text_total, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_total, false)
 	GUI:setTag(Text_total, 103)
@@ -73,5 +73,12 @@ function ui.init(parent)
 	GUI:setTouchEnabled(Text_coin, false)
 	GUI:setTag(Text_coin, 104)
 	GUI:Text_enableOutline(Text_coin, "#000000", 1)
+
+	-- Create Text_group_num
+	local Text_group_num = GUI:Text_Create(Panel_cell, "Text_group_num", 248.00, 40.00, 16, "#ffffff", [[组价格]])
+	GUI:setAnchorPoint(Text_group_num, 0.50, 0.50)
+	GUI:setTouchEnabled(Text_group_num, false)
+	GUI:setTag(Text_group_num, 105)
+	GUI:Text_enableOutline(Text_group_num, "#000000", 1)
 end
 return ui

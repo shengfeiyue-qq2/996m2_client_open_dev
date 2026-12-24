@@ -72,7 +72,9 @@ function PrivateChat.InitUI()
         elseif eventType == 1 then
             -- 检测敏感词
             SL:RequestCheckSensitiveWord(inputStr, 2, function(state, str, risk_param, ex_param)
-                GUI:TextInput_setString(PrivateChat._editBox, str)
+                if not GUI:Widget_IsNull(PrivateChat._editBox) then
+                    GUI:TextInput_setString(PrivateChat._editBox, str)
+                end
                 -- 检测，不通过
                 if not state then
                     SL:ShowSystemTips("请不要包含敏感字或者特殊字符！")

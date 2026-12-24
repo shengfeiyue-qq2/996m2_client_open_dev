@@ -9,6 +9,12 @@ function HeroEquipData.Init()
 
     -- 生肖盒子状态
     HeroEquipData._bestRingsOpen = false
+
+    -- 英雄装备位属性组数据
+    HeroEquipData._equipPosAttrDatas = {}
+    HeroEquipData._equipPosAttrValueMap = nil
+
+    HeroEquipData.RegisterEvent()
 end
 
 function HeroEquipData.ClearEquipData()
@@ -202,6 +208,68 @@ function HeroEquipData.handle_MSG_SC_PLAYER_EQUIP_BEST_RINGS_STATE(state)
     end
     HeroEquipData.SetBestRingsOpenState(state)
     SL:onLUAEvent(LUA_EVENT_HERO_BESTRINGBOX_STATE, isOpen)
+end
+
+-- 英雄装备位属性数据更新
+function HeroEquipData.UpdateEquipPosAttrDatas(data)
+    local posAttrDatas = HeroEquipData._equipPosAttrDatas
+    if not data or not next(data) then
+        HeroEquipData._equipPosAttrDatas = {}
+        HeroEquipData._equipPosAttrValueMap = nil
+        return
+    end
+
+    if data.PosId == -1 then -- 所有装备位属性
+       HeroEquipData._equipPosAttrDatas = data
+       HeroEquipData._equipPosAttrValueMap = nil -- 全量更新 清理属性串缓存
+    elseif data.PosId then  -- 单个装备位属性
+        local activeGroup = posAttrDatas and posAttrDatas.ActiveGroup
+        local groupValue = posAttrDatas and posAttrDatas.GroupValue
+        if activeGroup then
+            activeGroup[data.PosId + 1] = data.ActiveGroup and data.ActiveGroup[1] or ""
+        end
+        if groupValue then
+            groupValue[data.PosId + 1] = data.GroupValue and data.GroupValue[1] or {}
+        end
+        if HeroEquipData._equipPosAttrValueMap and HeroEquipData._equipPosAttrValueMap[data.PosId] then
+            HeroEquipData._equipPosAttrValueMap[data.PosId] = nil
+        end
+    end
+end
+
+-- 获取英雄装备位属性串
+function HeroEquipData.GetEquipPosAttrValueByPosId(posId)
+    if not posId then
+        return ""
+    end
+
+    if not HeroEquipData._equipPosAttrValueMap then
+        HeroEquipData._equipPosAttrValueMap = {}
+    end
+
+    if not HeroEquipData._equipPosAttrValueMap[posId] then
+        local posAttrDatas   = HeroEquipData._equipPosAttrDatas
+        if not posAttrDatas or not next(posAttrDatas) then
+            return ""
+        end
+        local activeGroupMap = posAttrDatas.ActiveGroup
+        local groupValueMap  = posAttrDatas.GroupValue
+        local activeGroupS   = activeGroupMap and activeGroupMap[posId + 1] or ""
+        local groupValueT   = groupValueMap and groupValueMap[posId + 1]
+        local attrValueS    = ""
+        for _, groupId in ipairs(SL:GetSplitArray(activeGroupS, ",")) do
+            if tonumber(groupId) then
+                local groupValue = groupValueT and groupValueT[tonumber(groupId)] or ""
+                attrValueS = string.format("%s%s%s", attrValueS, (attrValueS ~= "" and groupValue ~= "") and "|" or "", groupValue)
+            end
+        end
+        HeroEquipData._equipPosAttrValueMap[posId] = attrValueS
+    end
+    return HeroEquipData._equipPosAttrValueMap[posId]
+end
+
+function HeroEquipData.RegisterEvent()
+    SL:RegisterLUAEvent(LUA_EVENT_HERO_EQUIP_POS_ATTR_VALUE_RESPONSE, "HeroEquipData", HeroEquipData.UpdateEquipPosAttrDatas)
 end
 
 return HeroEquipData

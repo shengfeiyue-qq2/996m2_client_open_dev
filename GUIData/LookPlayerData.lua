@@ -9,6 +9,14 @@ function LookPlayerData.Init()
     LookPlayerData._titleData = {}
     -- 激活的称号
     LookPlayerData._titleActive = nil
+
+    -- 查看他人装备位属性组数据
+    LookPlayerData._equipPosAttrDatas = {}
+    LookPlayerData._equipPosAttrValueMap = nil
+    -- 装备位属性数据归属userID
+    LookPlayerData._equipPosAttrUserID = nil
+
+    LookPlayerData.RegisterEvent()
 end
 
 -- 获取数据时进行清理, 因为在请求时进行清理会出现脚本发送了请求而导致数据没有进行清理的问题
@@ -16,6 +24,11 @@ function LookPlayerData.Clear()
     LookPlayerData._playerData = {}
     LookPlayerData._equipPosDatas = {}
     LookPlayerData._equipMakeIndexDatas = {}
+
+    -- 查看他人装备位属性数据
+    LookPlayerData._equipPosAttrDatas = {}
+    LookPlayerData._equipPosAttrValueMap = nil
+    LookPlayerData._equipPosAttrUserID = nil
 end
 
 function LookPlayerData.handle_MSG_SC_ROLE_INFO_RESPONSE(data)
@@ -166,6 +179,84 @@ end
 
 function LookPlayerData.GetBestRingsOpenState()
     return LookPlayerData._playerData.SndaItemBoxOpened
+end
+
+local function isSameUserID(id1, id2)
+    return id1 and id2 and tostring(id1) == tostring(id2)
+end
+
+-- 查看他人装备位属性数据更新 比对userID 与当前数据归属不一致(换查看目标)时清空旧数据
+function LookPlayerData.UpdateEquipPosAttrDatas(data)
+    local userID = data and data.userID
+    if LookPlayerData._equipPosAttrUserID and userID
+        and not isSameUserID(userID, LookPlayerData._equipPosAttrUserID) then
+        LookPlayerData._equipPosAttrDatas = {}
+        LookPlayerData._equipPosAttrValueMap = nil
+    end
+    LookPlayerData._equipPosAttrUserID = userID or LookPlayerData._equipPosAttrUserID
+
+    local posAttrDatas = LookPlayerData._equipPosAttrDatas
+    if not data or not next(data) or not data.PosId then
+        LookPlayerData._equipPosAttrDatas = {}
+        LookPlayerData._equipPosAttrValueMap = nil
+        return
+    end
+
+    if data.PosId == -1 then -- 所有装备位属性
+       LookPlayerData._equipPosAttrDatas = data
+       LookPlayerData._equipPosAttrValueMap = nil -- 全量更新 清理属性串缓存
+    elseif data.PosId then  -- 单个装备位属性
+        local activeGroup = posAttrDatas and posAttrDatas.ActiveGroup
+        local groupValue = posAttrDatas and posAttrDatas.GroupValue
+        if activeGroup then
+            activeGroup[data.PosId + 1] = data.ActiveGroup and data.ActiveGroup[1] or ""
+        end
+        if groupValue then
+            groupValue[data.PosId + 1] = data.GroupValue and data.GroupValue[1] or {}
+        end
+        if LookPlayerData._equipPosAttrValueMap and LookPlayerData._equipPosAttrValueMap[data.PosId] then
+            LookPlayerData._equipPosAttrValueMap[data.PosId] = nil
+        end
+    end
+end
+
+-- 获取查看他人装备位属性串 校验数据归属与当前查看目标一致
+function LookPlayerData.GetEquipPosAttrValueByPosId(posId)
+    if not isSameUserID(LookPlayerData.GetPlayerUID(), LookPlayerData._equipPosAttrUserID) then
+        return ""
+    end
+
+    if not posId then
+        return ""
+    end
+
+    if not LookPlayerData._equipPosAttrValueMap then
+        LookPlayerData._equipPosAttrValueMap = {}
+    end
+
+    if not LookPlayerData._equipPosAttrValueMap[posId] then
+        local posAttrDatas   = LookPlayerData._equipPosAttrDatas
+        if not posAttrDatas or not next(posAttrDatas) then
+            return ""
+        end
+        local activeGroupMap = posAttrDatas.ActiveGroup
+        local groupValueMap  = posAttrDatas.GroupValue
+        local activeGroupS   = activeGroupMap and activeGroupMap[posId + 1] or ""
+        local groupValueT   = groupValueMap and groupValueMap[posId + 1]
+        local attrValueS    = ""
+        for _, groupId in ipairs(SL:GetSplitArray(activeGroupS, ",")) do
+            if tonumber(groupId) then
+                local groupValue = groupValueT and groupValueT[tonumber(groupId)] or ""
+                attrValueS = string.format("%s%s%s", attrValueS, (attrValueS ~= "" and groupValue ~= "") and "|" or "", groupValue)
+            end
+        end
+        LookPlayerData._equipPosAttrValueMap[posId] = attrValueS
+    end
+    return LookPlayerData._equipPosAttrValueMap[posId]
+end
+
+function LookPlayerData.RegisterEvent()
+    SL:RegisterLUAEvent(LUA_EVENT_LOOK_PLAYER_EQUIP_POS_ATTR_VALUE_RESPONSE, "LookPlayerData", LookPlayerData.UpdateEquipPosAttrDatas)
 end
 
 return LookPlayerData

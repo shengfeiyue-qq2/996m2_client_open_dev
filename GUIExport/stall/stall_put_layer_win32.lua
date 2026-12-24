@@ -39,7 +39,7 @@ function ui.init(parent)
 	GUI:setTag(Image_5, 42)
 
 	-- Create TextField_price
-	local TextField_price = GUI:TextInput_Create(PMainUI, "TextField_price", 198.00, 111.00, 172.00, 16.00, 12)
+	local TextField_price = GUI:TextInput_Create(PMainUI, "TextField_price", 200.00, 111.00, 168.00, 16.00, 12)
 	GUI:TextInput_setString(TextField_price, "1")
 	GUI:TextInput_setFontColor(TextField_price, "#ffffff")
 	GUI:TextInput_setMaxLength(TextField_price, 14)

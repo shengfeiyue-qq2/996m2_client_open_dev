@@ -55,6 +55,7 @@ function ExchangeMain.main()
 
     -- 关闭按钮
     GUI:addOnClickEvent(ExchangeMain._ui["CloseButton"], function()
+        SL:RequestExchangeClose()
         UIOperator:CloseExchangeUI()
     end)
 

@@ -49,12 +49,11 @@ function ExchangePutout.main()
     local goodsInfo = { itemData = SL:GetValue("ITEM_DATA", itemData.itemid), look = true, index = itemData.itemid, disShowCount = true, }
     local goodsItem = GUI:ItemShow_Create(Image_icon, "goodsItem", itemSize.width / 2, itemSize.height / 2, goodsInfo)
     GUI:setAnchorPoint(goodsItem, 0.5, 0.5)
-
     -- name
     GUI:Text_setString(ExchangePutout._ui["Text_name"], SL:GetValue("ITEM_NAME", itemData.itemid))
 
     -- 数量
-    GUI:Text_setString(ExchangePutout._ui["Text_count"], "数量：" .. (itemData.totalqty or 1))
+    GUI:Text_setString(ExchangePutout._ui["Text_count"], "数量：" .. (itemData.totalqty*itemData.count or 1))
 
     -- 状态
     local Text_status = ExchangePutout._ui["Text_status"]

@@ -355,7 +355,7 @@ function SettingProtect.CreateSelectInputClickCell(parent, data)
         SettingProtect.ShowSelectSkill(data)
     end)
 
-    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 0, 0, 30, 26, 14)
+    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 0, -2, 30, 26, 14)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 2)
     GUI:TextInput_setInputMode(TextField_input, 2)
@@ -563,7 +563,7 @@ function SettingProtect.CreateInput2ClickCell(parent, data)
     local enable = values[1] == 1
     local count = values[2] or 0
     --输入框
-    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 12, 15, 24, 24, 14)
+    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 12, 10, 24, 26, 14)
     GUI:setAnchorPoint(TextField_input, 0.5, 0.5)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 3)

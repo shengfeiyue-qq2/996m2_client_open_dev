@@ -11,6 +11,10 @@ GUIPreload._needPreloadFiles = {
     {path = "res/private/hud/actor_hud", type = "Atlas"},   -- actor_hud资源
 }
 
+if SL:GetValue("IS_PC_OPER_MODE") then
+    table.insert(GUIPreload._needPreloadFiles, {path = "fonts/font4.ttf"})
+end
+
 function GUIPreload.main()
     GUIPreload._loadCompleted = false
     GUIPreload._loadProgress = 0

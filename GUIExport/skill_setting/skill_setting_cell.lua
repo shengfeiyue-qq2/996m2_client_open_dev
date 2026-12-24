@@ -15,7 +15,7 @@ function ui.init(parent)
 	GUI:setTag(skill_bg, 19.0)
 
 	-- Create skill_icon
-	local skill_icon = GUI:Image_Create(Cell_setting, "skill_icon", 47.00, 65.00, "Default/ImageFile.png")
+	local skill_icon = GUI:Image_Create(Cell_setting, "skill_icon", 47.00, 65.00, "localres/alpha_1px.png")
 	GUI:setChineseName(skill_icon, "技能_图标")
 	GUI:setAnchorPoint(skill_icon, 0.50, 0.50)
 	GUI:setTouchEnabled(skill_icon, false)

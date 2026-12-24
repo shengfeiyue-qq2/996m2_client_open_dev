@@ -32,6 +32,9 @@ function ExchangeBuyPanel.main()
     ExchangeBuyPanel._itemNum = ExchangeBuyPanel._data.remainqty or 1
     ExchangeBuyPanel._maxItemNum = ExchangeBuyPanel._data.remainqty or 1
     ExchangeBuyPanel._minSinglePrice = ExchangeBuyPanel._data.price or 1
+    
+    ExchangeBuyPanel._minlimitNum = ExchangeBuyPanel._data.count or 1
+    GUI:Text_setString(ExchangeBuyPanel._ui["Text_limitNum"], "x"..ExchangeBuyPanel._minlimitNum)
 
     -- 关闭
     GUI:addOnClickEvent(ExchangeBuyPanel._ui.Button_close, function()
@@ -148,6 +151,7 @@ function ExchangeBuyPanel.RefreshShowInput( ... )
     GUI:Text_setString(ExchangeBuyPanel._ui["Text_itemNum"], itemNum)
     GUI:Text_setString(ExchangeBuyPanel._ui["Text_total"], total)
     GUI:Text_setString(ExchangeBuyPanel._ui["Text_selectnum"], string.format("%s/%s", itemNum, ExchangeBuyPanel._maxItemNum))
+    
 end
 
 function ExchangeBuyPanel.InitShow()

@@ -16,6 +16,11 @@ function EquipData.Init()
 
     EquipData.LoadHairOffset()
     -- EquipData.LoadEquipOffset()
+
+    EquipData._equipPosAttrDatas = {}
+    EquipData._equipPosAttrValueMap = nil
+
+    EquipData.RegisterEvent()
 end
 
 -- 加载头发偏移
@@ -311,6 +316,66 @@ function EquipData.handle_MSG_SC_PLAYER_EQUIP_BEST_RINGS_STATE(state)
     end
     EquipData.SetBestRingsOpenState(state)
     SL:onLUAEvent(LUA_EVENT_BESTRINGBOX_STATE, isOpen)
+end
+
+function EquipData.UpdateEquipPosAttrDatas(data)
+    local posAttrDatas = EquipData._equipPosAttrDatas
+    if not data or not next(data) then
+        EquipData._equipPosAttrDatas = {}
+        EquipData._equipPosAttrValueMap = nil
+        return
+    end
+
+    if data.PosId == -1 then -- 所有装备位属性
+       EquipData._equipPosAttrDatas = data
+       EquipData._equipPosAttrValueMap = nil -- 全量更新 清理属性串缓存
+    elseif data.PosId then  -- 单个装备位属性
+        local activeGroup = posAttrDatas and posAttrDatas.ActiveGroup
+        local groupValue = posAttrDatas and posAttrDatas.GroupValue
+        if activeGroup then
+            activeGroup[data.PosId + 1] = data.ActiveGroup and data.ActiveGroup[1] or ""
+        end
+        if groupValue then
+            groupValue[data.PosId + 1] = data.GroupValue and data.GroupValue[1] or {}
+        end
+        if EquipData._equipPosAttrValueMap and EquipData._equipPosAttrValueMap[data.PosId] then
+            EquipData._equipPosAttrValueMap[data.PosId] = nil
+        end
+    end
+end
+
+function EquipData.GetEquipPosAttrValueByPosId(posId)
+    if not posId then
+        return ""
+    end
+
+    if not EquipData._equipPosAttrValueMap then
+        EquipData._equipPosAttrValueMap = {}
+    end
+
+    if not EquipData._equipPosAttrValueMap[posId] then
+        local posAttrDatas   = EquipData._equipPosAttrDatas
+        if not posAttrDatas or not next(posAttrDatas) then
+            return ""
+        end
+        local activeGroupMap = posAttrDatas.ActiveGroup
+        local groupValueMap  = posAttrDatas.GroupValue
+        local activeGroupS   = activeGroupMap and activeGroupMap[posId + 1] or ""
+        local groupValueT   = groupValueMap and groupValueMap[posId + 1]
+        local attrValueS    = ""
+        for _, groupId in ipairs(SL:GetSplitArray(activeGroupS, ",")) do
+            if tonumber(groupId) then
+                local groupValue = groupValueT and groupValueT[tonumber(groupId)] or ""
+                attrValueS = string.format("%s%s%s", attrValueS, (attrValueS ~= "" and groupValue ~= "") and "|" or "", groupValue)
+            end
+        end
+        EquipData._equipPosAttrValueMap[posId] = attrValueS
+    end
+    return EquipData._equipPosAttrValueMap[posId]
+end
+
+function EquipData.RegisterEvent()
+    SL:RegisterLUAEvent(LUA_EVENT_PLAYER_EQUIP_POS_ATTR_VALUE_RESPONSE, "EquipData", EquipData.UpdateEquipPosAttrDatas)
 end
 
 return EquipData

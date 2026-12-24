@@ -22,7 +22,7 @@ function ui.init(parent)
 	GUI:setTag(Button_key, 42.0)
 
 	-- Create Image_key
-	local Image_key = GUI:Image_Create(Cell_setting, "Image_key", 17.00, 17.00, "Default/ImageFile.png")
+	local Image_key = GUI:Image_Create(Cell_setting, "Image_key", 17.00, 17.00, "localres/alpha_1px.png")
 	GUI:setChineseName(Image_key, "技能设置_快捷键图片")
 	GUI:setAnchorPoint(Image_key, 0.50, 0.50)
 	GUI:setTouchEnabled(Image_key, false)

@@ -1430,19 +1430,35 @@ SkillUtils.FindAutoComboLaunchSkill = function()
     end
 
     local setComboSkill = SL:GetValue("SET_COMBO_SKILLS")
-    local skillID = setComboSkill and setComboSkill[1]
+    if not setComboSkill or not next(setComboSkill) then
+        return nil
+    end
+
+    -- 按格子顺序循环推进，跳过空格子与当前不可释放的技能
+    local openNum = SL:GetValue("OPEN_COMBO_NUM") or 0
+    local index = SL:GetValue("CUR_COMBO_LAUNCH_SKILL_INDEX") or 0
+    local skillID, destPosX, destPosY = nil, nil, nil
+    for i = 1, openNum do
+        index = index + 1
+        if index > openNum then
+            index = 1
+        end
+        local comboSkillID = setComboSkill[index]
+        if comboSkillID then
+            skillID, destPosX, destPosY = SkillUtils.CheckAbleToAutoLaunch(comboSkillID, targetID)
+            if skillID then
+                break
+            end
+        end
+    end
     if not skillID then
         return nil
     end
 
-    local destPosX, destPosY = nil, nil
-    skillID, destPosX, destPosY = SkillUtils.CheckAbleToAutoLaunch(skillID, targetID)
-    if not skillID then
-        return nil
-    end
     if not destPosX or not destPosY then
         destPosX, destPosY = getCursorMapPos()
     end
+    SL:SetValue("CUR_COMBO_LAUNCH_SKILL_INDEX", index)
     return skillID, destPosX, destPosY
 end
 
@@ -1453,7 +1469,39 @@ SkillUtils.FindComboLaunchSkill = function()
         return nil
     end
 
+    local setComboSkill = SL:GetValue("SET_COMBO_SKILLS")
+    local curIndex = SL:GetValue("CUR_COMBO_LAUNCH_SKILL_INDEX")
     local skillID = SL:GetValue("AUTO_COMBO_LAUNCH_SKILLID")
+
+    if not curIndex and skillID and setComboSkill and setComboSkill[1] == skillID then
+        SL:SetValue("CUR_COMBO_LAUNCH_SKILL_INDEX", 1)
+    elseif curIndex and not skillID then
+        -- 上一个连击技能已释放完毕，寻找下一个可释放的连击技能
+        local targetID = SL:GetValue("SELECT_TARGET_ID")
+        local openNum = SL:GetValue("OPEN_COMBO_NUM") or 0
+        local nextIndex, nextSkillID = nil, nil
+        local hasSetSkill = false
+        for i = curIndex + 1, openNum do
+            local comboSkillID = setComboSkill and setComboSkill[i] or nil
+            if comboSkillID then
+                hasSetSkill = true
+                if targetID then
+                    local checkedID = SkillUtils.CheckSkillLaunch(comboSkillID, targetID, true)
+                    if checkedID then
+                        nextIndex, nextSkillID = i, comboSkillID
+                        break
+                    end
+                end
+            end
+        end
+        if nextSkillID then
+            SL:SetValue("CUR_COMBO_LAUNCH_SKILL_INDEX", nextIndex)
+            skillID = nextSkillID
+        elseif not hasSetSkill then
+            -- 连击组合释放完毕
+            SL:SetValue("CUR_COMBO_LAUNCH_SKILL_INDEX", nil)
+        end
+    end
     local destPosX, destPosY = nil, nil
     local isAuto = false
     if not skillID then

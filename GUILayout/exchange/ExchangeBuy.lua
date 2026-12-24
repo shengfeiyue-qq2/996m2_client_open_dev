@@ -22,7 +22,16 @@ function ExchangeBuy.main()
     ExchangeBuy._complete     = false -- 数据加载完成
 
     ExchangeBuy._currencies   = SL:GetValue("EXCHANGE_CURRENCIES")
-    table.insert(ExchangeBuy._currencies, 1, {id = 0, name = "全部"})
+    local hasAll = false
+    for _, v in ipairs(ExchangeBuy._currencies or {}) do
+        if v and v.id == 0 then
+            hasAll = true
+            break
+        end
+    end
+    if not hasAll then
+        table.insert(ExchangeBuy._currencies, 1, {id = 0, name = "全部"})
+    end
 
 
     -- 单个列表cell 尺寸
@@ -194,7 +203,7 @@ function ExchangeBuy.InitFilter()
         ExchangeBuy._upTotal = not ExchangeBuy._upTotal
         local path = ExchangeBuy._upTotal and ExchangeBuy._priceArrowUpPath or ExchangeBuy._priceArrowDownPath
         GUI:Image_loadTexture(ExchangeBuy._ui.Image_sort_t, path)
-        ExchangeBuy._sortType = ExchangeBuy._upTotal and 3 or 4
+        ExchangeBuy._sortType = ExchangeBuy._upTotal and 5 or 6
         ExchangeBuy.OnClearItemList()
         ExchangeBuy.PullItemList()
     end)
@@ -478,15 +487,27 @@ function ExchangeBuy.CreateItemCell(parent, item)
     GUI:ScrollText_enableOutline(scrollText, "#111111", 1)
     GUI:setAnchorPoint(scrollText, 0, 0.5)
 
-    -- 数量
+    -- 单价
+    local fixPrice = item.price / item.count
+    if  fixPrice < 10 then
+        fixPrice = string.format("%.6f", fixPrice)
+    elseif  fixPrice < 100 then
+        fixPrice = string.format("%.3f", fixPrice)
+    else
+        fixPrice = string.format("%.2f", fixPrice)
+    end
+    fixPrice = fixPrice:gsub("%.?0+$", "")
+    GUI:Text_setString(ui.Text_single, fixPrice)
+    --组价格
+    GUI:Text_setString(ui.Text_group_num, item.price)
+    -- 组数量
     GUI:Text_setString(ui.Text_p_num, item.remainqty)
+    -- 每组数量
+    GUI:Text_setString(ui.Text_total, item.count)
+    
     -- 货币类型
     local coinName = SL:GetValue("ITEM_NAME", item.currency)
     GUI:Text_setString(ui.Text_coin, coinName)
-    -- 单价
-    GUI:Text_setString(ui.Text_single, item.price)
-    -- 总价
-    GUI:Text_setString(ui.Text_total, item.price * item.remainqty)
     -- 购买
     GUI:addOnClickEvent(ui.Button_oper, function()
         if item.remainqty == 1 then

@@ -120,7 +120,7 @@ function ui.init(parent)
 
 	-- Create Image_inputBg
 	local Image_inputBg = GUI:Image_Create(Panel_item, "Image_inputBg", 115.00, 135.00, "res/public/1900000676.png")
-	GUI:setContentSize(Image_inputBg, 50, 24)
+	GUI:setContentSize(Image_inputBg, 52, 24)
 	GUI:setIgnoreContentAdaptWithSize(Image_inputBg, false)
 	GUI:setChineseName(Image_inputBg, "购买操作_输入_背景图")
 	GUI:setAnchorPoint(Image_inputBg, 0.50, 0.50)
@@ -128,7 +128,7 @@ function ui.init(parent)
 	GUI:setTag(Image_inputBg, 86)
 
 	-- Create input_num
-	local input_num = GUI:TextInput_Create(Panel_item, "input_num", 115.00, 135.00, 50.00, 25.00, 14)
+	local input_num = GUI:TextInput_Create(Panel_item, "input_num", 115.00, 132.00, 46.00, 22.00, 14)
 	GUI:TextInput_setString(input_num, "1")
 	GUI:TextInput_setFontColor(input_num, "#ffffff")
 	GUI:TextInput_setMaxLength(input_num, 4)

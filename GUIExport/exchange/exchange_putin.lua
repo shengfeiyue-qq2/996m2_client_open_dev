@@ -62,14 +62,14 @@ function ui.init(parent)
 	GUI:setTag(Image_14, 208)
 
 	-- Create Image_icon
-	local Image_icon = GUI:Image_Create(Panel_2, "Image_icon", 172.00, 479.00, "res/public/1900000664.png")
+	local Image_icon = GUI:Image_Create(Panel_2, "Image_icon", 172.00, 499.00, "res/public/1900000664.png")
 	GUI:setChineseName(Image_icon, "上架道具_物品框_背景框")
 	GUI:setAnchorPoint(Image_icon, 0.50, 0.50)
 	GUI:setTouchEnabled(Image_icon, false)
 	GUI:setTag(Image_icon, 150)
 
 	-- Create Text_name
-	local Text_name = GUI:Text_Create(Panel_2, "Text_name", 175.00, 525.00, 16, "#ffffff", [[装备名称七个字]])
+	local Text_name = GUI:Text_Create(Panel_2, "Text_name", 169.00, 451.00, 16, "#ffffff", [[装备名称七个字]])
 	GUI:setChineseName(Text_name, "上架道具_装备名称_文本")
 	GUI:setAnchorPoint(Text_name, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_name, false)
@@ -298,7 +298,7 @@ function ui.init(parent)
 	GUI:setVisible(ListView_currency, false)
 
 	-- Create Text_6
-	local Text_6 = GUI:Text_Create(Panel_2, "Text_6", 368.00, 512.00, 16, "#ffffff", [[数量]])
+	local Text_6 = GUI:Text_Create(Panel_2, "Text_6", 356.00, 512.00, 16, "#ffffff", [[单组数量]])
 	GUI:setAnchorPoint(Text_6, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_6, false)
 	GUI:setTag(Text_6, 218)
@@ -312,22 +312,23 @@ function ui.init(parent)
 	GUI:setTouchEnabled(Image_22, false)
 	GUI:setTag(Image_22, 220)
 
-	-- Create Image_23
-	local Image_23 = GUI:Image_Create(Panel_2, "Image_23", 470.00, 510.00, "res/private/main/assist/1900000678.png")
-	GUI:setContentSize(Image_23, 158, 32)
-	GUI:setIgnoreContentAdaptWithSize(Image_23, false)
-	GUI:setAnchorPoint(Image_23, 0.50, 0.50)
-	GUI:setTouchEnabled(Image_23, false)
-	GUI:setTag(Image_23, 224)
+	-- Create Image_1
+	local Image_1 = GUI:Image_Create(Panel_2, "Image_1", 470.00, 510.00, "res/private/main/assist/1900000678.png")
+	GUI:setContentSize(Image_1, 156, 32)
+	GUI:setIgnoreContentAdaptWithSize(Image_1, false)
+	GUI:setAnchorPoint(Image_1, 0.50, 0.50)
+	GUI:setTouchEnabled(Image_1, false)
+	GUI:setTag(Image_1, 224)
 
 	-- Create Text_itemNum
-	local Text_itemNum = GUI:Text_Create(Panel_2, "Text_itemNum", 400.00, 500.00, 16, "#ffffff", [[222222000000]])
+	local Text_itemNum = GUI:Text_Create(Panel_2, "Text_itemNum", 400.00, 500.00, 16, "#ffffff", [[22222000]])
+	GUI:setChineseName(Text_itemNum, "单组数量")
 	GUI:setTouchEnabled(Text_itemNum, false)
 	GUI:setTag(Text_itemNum, 228)
 	GUI:Text_enableOutline(Text_itemNum, "#000000", 1)
 
 	-- Create Text_7
-	local Text_7 = GUI:Text_Create(Panel_2, "Text_7", 368.00, 470.00, 16, "#ffffff", [[单价]])
+	local Text_7 = GUI:Text_Create(Panel_2, "Text_7", 356.00, 470.00, 16, "#ffffff", [[单组价格]])
 	GUI:setAnchorPoint(Text_7, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_7, false)
 	GUI:setTag(Text_7, 236)
@@ -341,13 +342,13 @@ function ui.init(parent)
 	GUI:setTouchEnabled(Image_24, false)
 	GUI:setTag(Image_24, 240)
 
-	-- Create Image_25
-	local Image_25 = GUI:Image_Create(Panel_2, "Image_25", 470.00, 472.00, "res/private/main/assist/1900000678.png")
-	GUI:setContentSize(Image_25, 156, 32)
-	GUI:setIgnoreContentAdaptWithSize(Image_25, false)
-	GUI:setAnchorPoint(Image_25, 0.50, 0.50)
-	GUI:setTouchEnabled(Image_25, false)
-	GUI:setTag(Image_25, 244)
+	-- Create Image_2
+	local Image_2 = GUI:Image_Create(Panel_2, "Image_2", 470.00, 472.00, "res/private/main/assist/1900000678.png")
+	GUI:setContentSize(Image_2, 156, 32)
+	GUI:setIgnoreContentAdaptWithSize(Image_2, false)
+	GUI:setAnchorPoint(Image_2, 0.50, 0.50)
+	GUI:setTouchEnabled(Image_2, false)
+	GUI:setTag(Image_2, 244)
 
 	-- Create Node_money_single
 	local Node_money_single = GUI:Node_Create(Panel_2, "Node_money_single", 412.00, 472.00)
@@ -357,19 +358,20 @@ function ui.init(parent)
 
 	-- Create Text_single
 	local Text_single = GUI:Text_Create(Panel_2, "Text_single", 432.00, 462.00, 16, "#ffffff", [[666]])
+	GUI:setChineseName(Text_single, "单组价格")
 	GUI:setTouchEnabled(Text_single, false)
 	GUI:setTag(Text_single, 260)
 	GUI:Text_enableOutline(Text_single, "#000000", 1)
 
 	-- Create Text_8
-	local Text_8 = GUI:Text_Create(Panel_2, "Text_8", 368.00, 430.00, 16, "#ffffff", [[总价]])
+	local Text_8 = GUI:Text_Create(Panel_2, "Text_8", 48.00, 351.00, 16, "#ffffff", [[售卖总价]])
 	GUI:setAnchorPoint(Text_8, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_8, false)
 	GUI:setTag(Text_8, 252)
 	GUI:Text_enableOutline(Text_8, "#000000", 1)
 
 	-- Create Image_26
-	local Image_26 = GUI:Image_Create(Panel_2, "Image_26", 482.00, 434.00, "res/public/1900000668.png")
+	local Image_26 = GUI:Image_Create(Panel_2, "Image_26", 181.00, 351.00, "res/public/1900000668.png")
 	GUI:setContentSize(Image_26, 178, 32)
 	GUI:setIgnoreContentAdaptWithSize(Image_26, false)
 	GUI:setAnchorPoint(Image_26, 0.50, 0.50)
@@ -386,13 +388,13 @@ function ui.init(parent)
 	GUI:setVisible(Image_27, false)
 
 	-- Create Node_money_total
-	local Node_money_total = GUI:Node_Create(Panel_2, "Node_money_total", 412.00, 432.00)
+	local Node_money_total = GUI:Node_Create(Panel_2, "Node_money_total", 109.00, 351.00)
 	GUI:setChineseName(Node_money_total, "上架道具_总价货币节点")
 	GUI:setAnchorPoint(Node_money_total, 0.50, 0.50)
 	GUI:setTag(Node_money_total, 264)
 
 	-- Create Text_total
-	local Text_total = GUI:Text_Create(Panel_2, "Text_total", 432.00, 424.00, 16, "#ffffff", [[66655]])
+	local Text_total = GUI:Text_Create(Panel_2, "Text_total", 132.00, 340.00, 16, "#ffffff", [[66655]])
 	GUI:setTouchEnabled(Text_total, false)
 	GUI:setTag(Text_total, 262)
 	GUI:Text_enableOutline(Text_total, "#000000", 1)
@@ -647,5 +649,47 @@ function ui.init(parent)
 	GUI:setAnchorPoint(Button_9, 0.50, 0.50)
 	GUI:setTouchEnabled(Button_9, true)
 	GUI:setTag(Button_9, 287)
+
+	-- Create Text_12
+	local Text_12 = GUI:Text_Create(Panel_2, "Text_12", 356.00, 430.00, 16, "#ffffff", [[出售组数]])
+	GUI:setAnchorPoint(Text_12, 0.50, 0.50)
+	GUI:setTouchEnabled(Text_12, false)
+	GUI:setTag(Text_12, -1)
+	GUI:Text_enableOutline(Text_12, "#000000", 1)
+
+	-- Create Image_28
+	local Image_28 = GUI:Image_Create(Panel_2, "Image_28", 470.00, 430.00, "res/public/1900000668.png")
+	GUI:setContentSize(Image_28, 156, 32)
+	GUI:setIgnoreContentAdaptWithSize(Image_28, false)
+	GUI:setAnchorPoint(Image_28, 0.50, 0.50)
+	GUI:setTouchEnabled(Image_28, false)
+	GUI:setTag(Image_28, 278)
+
+	-- Create Image_3
+	local Image_3 = GUI:Image_Create(Panel_2, "Image_3", 470.00, 430.00, "res/private/main/assist/1900000678.png")
+	GUI:setContentSize(Image_3, 156, 32)
+	GUI:setIgnoreContentAdaptWithSize(Image_3, false)
+	GUI:setAnchorPoint(Image_3, 0.50, 0.50)
+	GUI:setTouchEnabled(Image_3, false)
+	GUI:setTag(Image_3, 280)
+
+	-- Create Text_group
+	local Text_group = GUI:Text_Create(Panel_2, "Text_group", 401.00, 419.00, 16, "#ffffff", [[333]])
+	GUI:setTouchEnabled(Text_group, false)
+	GUI:setTag(Text_group, 281)
+	GUI:Text_enableOutline(Text_group, "#000000", 1)
+
+	-- Create Button_group
+	local Button_group = GUI:Button_Create(Panel_2, "Button_group", 590.00, 430.00, "res/public/1900000660.png")
+	GUI:Button_loadTexturePressed(Button_group, "res/public/1900000661.png")
+	GUI:setContentSize(Button_group, 70, 32)
+	GUI:setIgnoreContentAdaptWithSize(Button_group, false)
+	GUI:Button_setTitleText(Button_group, "选择")
+	GUI:Button_setTitleColor(Button_group, "#ffffff")
+	GUI:Button_setTitleFontSize(Button_group, 14)
+	GUI:Button_titleEnableOutline(Button_group, "#000000", 1)
+	GUI:setAnchorPoint(Button_group, 0.50, 0.50)
+	GUI:setTouchEnabled(Button_group, true)
+	GUI:setTag(Button_group, -1)
 end
 return ui

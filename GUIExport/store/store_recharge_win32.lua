@@ -118,7 +118,7 @@ function ui.init(parent)
 	GUI:setTag(Image_input_bg, 75)
 
 	-- Create TextField_input
-	local TextField_input = GUI:TextInput_Create(Panel_input, "TextField_input", 82.00, 270.00, 106.00, 22.00, 16)
+	local TextField_input = GUI:TextInput_Create(Panel_input, "TextField_input", 85.00, 270.00, 104.00, 22.00, 16)
 	GUI:TextInput_setString(TextField_input, "10")
 	GUI:TextInput_setFontColor(TextField_input, "#ffffff")
 	GUI:TextInput_setMaxLength(TextField_input, 10)

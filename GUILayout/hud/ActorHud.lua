@@ -100,7 +100,7 @@ function ActorHud.GetHUDMPSpriteParam(actorID, isHudBg)
     end
 
     shareHudParam.id = ActorHud.HUD.MP_SPRITE_ID
-    shareHudParam.offset = ActorHud.HUD_OFFSET.HP
+    shareHudParam.offset = ActorHud.HUD_OFFSET.MP
     return shareHudParam
 end
 

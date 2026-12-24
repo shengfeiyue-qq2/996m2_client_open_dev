@@ -87,6 +87,7 @@ function ExchangePutList.CreatePutCell(parent, index)
 
         local itemBgSize = GUI:getContentSize(ui.Image_item)
         local data = BagData.GetItemDataByMakeIndex(item.guid)
+       
         if not data then
             data = QuickUseData.GetQuickUseDataByMakeIndex(item.guid)
         end
@@ -97,6 +98,7 @@ function ExchangePutList.CreatePutCell(parent, index)
             look = true
         })
         GUI:setAnchorPoint(itemShow, 0.5, 0.5)
+          dump(item)
         -- 名字
         local color = (item.Color and item.Color > 0) and item.Color
         local colorHex = color and SL:GetHexColorByStyleId(color) or
@@ -104,7 +106,8 @@ function ExchangePutList.CreatePutCell(parent, index)
         local itemName =  SL:GetValue("ITEM_NAME", item.itemid)
         GUI:Text_setString(ui.Text_name, itemName)
         GUI:Text_setTextColor(ui.Text_name, colorHex)
-        GUI:Text_setString(ui.Text_itemnum, item.remainqty)
+        local num = tonumber(item.remainqty)*tonumber(item.count)
+        GUI:Text_setString(ui.Text_itemnum, num)
         GUI:Text_setString(ui.Text_buy_price, item.amount)
         local itemShow = GUI:ItemShow_Create(ui.Node_buy_money, "money_item", 0, 0, item.currency)
         GUI:setAnchorPoint(itemShow, 0.5, 0.5)
@@ -324,6 +327,11 @@ function ExchangePutList.CreateBagCell(parent, i)
             if not data then
                 SL:ShowSystemTips("道具不存在")
                 return
+            end
+            local minLimitNum = SL:GetValue("ITEM_EXCHANGELIMITNUM_BY_INDEX", data.Index) or 1
+            if data.OverLap < minLimitNum then
+                SL:ShowSystemTips("背包库存数量小于最小上架数量:"..minLimitNum)
+                return 
             end
             SL:RequestExchangePutInPrice(data.Index)
             UIOperator:OpenExchangePutInUI(data)

@@ -59,7 +59,7 @@ function ui.init(parent)
 	GUI:setTag(Image_10, 410)
 
 	-- Create TextField_input
-	local TextField_input = GUI:TextInput_Create(Panel_1, "TextField_input", 19.00, 83.00, 158.00, 29.00, 20)
+	local TextField_input = GUI:TextInput_Create(Panel_1, "TextField_input", 20.00, 84.00, 158.00, 28.00, 20)
 	GUI:TextInput_setString(TextField_input, "")
 	GUI:TextInput_setPlaceHolder(TextField_input, "怪物类别")
 	GUI:TextInput_setFontColor(TextField_input, "#ffffff")

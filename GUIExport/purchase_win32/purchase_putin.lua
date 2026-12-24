@@ -43,25 +43,25 @@ function ui.init(parent)
 	GUI:setTag(CloseButton, -1)
 
 	-- Create PMainUI
-	local PMainUI = GUI:Layout_Create(FrameLayout, "PMainUI", 322.00, 222.00, 608.00, 391.00, false)
+	local PMainUI = GUI:Layout_Create(FrameLayout, "PMainUI", 322.00, 222.00, 608.00, 392.00, false)
 	GUI:setAnchorPoint(PMainUI, 0.50, 0.50)
 	GUI:setTouchEnabled(PMainUI, true)
 	GUI:setTag(PMainUI, 6)
 
 	-- Create Panel_search
-	local Panel_search = GUI:Layout_Create(PMainUI, "Panel_search", 236.00, 356.00, 220.00, 35.00, false)
+	local Panel_search = GUI:Layout_Create(PMainUI, "Panel_search", 236.00, 356.00, 220.00, 36.00, false)
 	GUI:setAnchorPoint(Panel_search, 1.00, 0.00)
 	GUI:setTouchEnabled(Panel_search, true)
 	GUI:setTag(Panel_search, 94)
 
 	-- Create Image_1
-	local Image_1 = GUI:Image_Create(Panel_search, "Image_1", 20.00, 17.00, "res/public/btn_szjm_02.png")
+	local Image_1 = GUI:Image_Create(Panel_search, "Image_1", 20.00, 18.00, "res/public/btn_szjm_02.png")
 	GUI:setAnchorPoint(Image_1, 0.50, 0.50)
 	GUI:setTouchEnabled(Image_1, false)
 	GUI:setTag(Image_1, 95)
 
 	-- Create ImageView
-	local ImageView = GUI:Image_Create(Panel_search, "ImageView", 38.00, 17.00, "res/public/1900000668.png")
+	local ImageView = GUI:Image_Create(Panel_search, "ImageView", 38.00, 18.00, "res/public/1900000668.png")
 	GUI:Image_setScale9Slice(ImageView, 52, 52, 12, 8)
 	GUI:setContentSize(ImageView, 104, 28)
 	GUI:setIgnoreContentAdaptWithSize(ImageView, false)
@@ -70,7 +70,7 @@ function ui.init(parent)
 	GUI:setTag(ImageView, -1)
 
 	-- Create SearchInput
-	local SearchInput = GUI:TextInput_Create(Panel_search, "SearchInput", 40.00, 17.00, 100.00, 20.00, 12)
+	local SearchInput = GUI:TextInput_Create(Panel_search, "SearchInput", 40.00, 18.00, 100.00, 20.00, 12)
 	GUI:TextInput_setString(SearchInput, "")
 	GUI:TextInput_setPlaceHolder(SearchInput, "请输入物品名")
 	GUI:TextInput_setFontColor(SearchInput, "#ffffff")
@@ -80,11 +80,11 @@ function ui.init(parent)
 	GUI:setTag(SearchInput, 93)
 
 	-- Create Button_confirm
-	local Button_confirm = GUI:Button_Create(Panel_search, "Button_confirm", 190.00, 17.00, "res/public/btn_fanye_03.png")
+	local Button_confirm = GUI:Button_Create(Panel_search, "Button_confirm", 190.00, 18.00, "res/public/btn_fanye_03.png")
 	GUI:Button_loadTexturePressed(Button_confirm, "res/public/btn_fanye_03_1.png")
 	GUI:Button_loadTextureDisabled(Button_confirm, "Default/Button_Disable.png")
 	GUI:Button_setScale9Slice(Button_confirm, 15, 15, 12, 10)
-	GUI:setContentSize(Button_confirm, 63, 29)
+	GUI:setContentSize(Button_confirm, 64, 30)
 	GUI:setIgnoreContentAdaptWithSize(Button_confirm, false)
 	GUI:Button_setTitleText(Button_confirm, "搜索")
 	GUI:Button_setTitleColor(Button_confirm, "#f8e6c6")
@@ -193,7 +193,7 @@ function ui.init(parent)
 	GUI:setTag(Image_bg, -1)
 
 	-- Create Input_single
-	local Input_single = GUI:TextInput_Create(Text_4, "Input_single", 66.00, -1.00, 146.00, 22.00, 16)
+	local Input_single = GUI:TextInput_Create(Text_4, "Input_single", 67.00, -2.00, 146.00, 22.00, 16)
 	GUI:TextInput_setString(Input_single, "")
 	GUI:TextInput_setFontColor(Input_single, "#ffffff")
 	GUI:setTouchEnabled(Input_single, true)
@@ -214,7 +214,7 @@ function ui.init(parent)
 	GUI:setTag(Image_bg, -1)
 
 	-- Create Input_num
-	local Input_num = GUI:TextInput_Create(Text_5, "Input_num", 66.00, -3.00, 146.00, 22.00, 16)
+	local Input_num = GUI:TextInput_Create(Text_5, "Input_num", 67.00, -4.00, 146.00, 22.00, 16)
 	GUI:TextInput_setString(Input_num, "")
 	GUI:TextInput_setFontColor(Input_num, "#ffffff")
 	GUI:setTouchEnabled(Input_num, true)
@@ -235,7 +235,7 @@ function ui.init(parent)
 	GUI:setTag(Image_bg, -1)
 
 	-- Create Input_min_num
-	local Input_min_num = GUI:TextInput_Create(Text_6, "Input_min_num", 66.00, -3.00, 146.00, 22.00, 16)
+	local Input_min_num = GUI:TextInput_Create(Text_6, "Input_min_num", 67.00, -4.00, 146.00, 22.00, 16)
 	GUI:TextInput_setString(Input_min_num, "")
 	GUI:TextInput_setFontColor(Input_min_num, "#ffffff")
 	GUI:setTouchEnabled(Input_min_num, true)

@@ -458,7 +458,7 @@ function SettingLaunch.CreateSelectInputCell(parent, data)
     GUI:setAnchorPoint(Image_2, 0.5, 0.5)
 
     --输入框
-    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 0, 0, 27, 26, 12)
+    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 0, -2, 27, 24, 12)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 2)
     GUI:TextInput_setInputMode(TextField_input, 2)
@@ -681,7 +681,7 @@ function SettingLaunch.CreateInputClickCell(parent, data)
     GUI:setTouchEnabled(Image_2, false)
 
     --输入框
-    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 0, 0, 47, 26, 12)
+    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 0, -2, 47, 24, 12)
 
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 10)
@@ -766,7 +766,7 @@ function SettingLaunch.CreateInputCell(parent, data)
     GUI:Text_Create(Panel_Layout, "Text_per", GUI:getContentSize(Text_desc).width + 70, 8, 13, "#ffffff",  "%")
 
     --输入框
-    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 1, 1, 47, 24, 12)
+    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 1, -2, 47, 24, 12)
 
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 10)

@@ -24,7 +24,16 @@ function ExchangeRecord.main()
     ExchangeRecord._complete     = false -- 数据加载完成
 
     ExchangeRecord._currencies   = SL:GetValue("EXCHANGE_CURRENCIES")
-    table.insert(ExchangeRecord._currencies, 1, {id = 0, name = "全部"})
+     local hasAll = false
+    for _, v in ipairs(ExchangeRecord._currencies or {}) do
+        if v and tonumber(v.id) == 0 then
+            hasAll = true
+            break
+        end
+    end
+    if not hasAll then
+        table.insert(ExchangeRecord._currencies, 1, {id = 0, name = "全部"})
+    end
 
 
     -- 单个列表cell 尺寸
@@ -353,15 +362,21 @@ function ExchangeRecord.CreateItemCell(parent, item)
     GUI:ScrollText_setHorizontalAlignment(scrollText, 1)
     GUI:ScrollText_enableOutline(scrollText, "#111111", 1)
     GUI:setAnchorPoint(scrollText, 0, 0.5)
-    local num = item.totalqty - item.remainqty
+    local num = (item.totalqty - item.remainqty)*item.count
 
     --数量
-    GUI:Text_setString(ui.Text_p_num, tonumber(item.buyqty) == 0 and num or item.buyqty)
+    GUI:Text_setString(ui.Text_p_num, tonumber(item.buyqty) == 0 and num or item.buyqty*item.count)
     -- 货币类型
     local coinName = SL:GetValue("ITEM_NAME", item.currency)
     GUI:Text_setString(ui.Text_coin, coinName)
     -- 总价
-    GUI:Text_setString(ui.Text_total, item.amount)
+    local totalPrice = 0
+    if  item.buyqty == 0   then
+        totalPrice =  (item.totalqty - item.remainqty)*item.price
+    else
+        totalPrice = item.buyqty*item.price
+    end
+    GUI:Text_setString(ui.Text_total, totalPrice)
     local date = os.date("*t", item.starttime)
     local timeStr = string.format("%d-%02d-%02d", date.year, date.month, date.day)
 

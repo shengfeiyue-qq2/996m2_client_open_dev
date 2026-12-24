@@ -4,6 +4,7 @@ StallInfo = StallInfo or {}
 function Stall.main()
     local data = GUI:GetLayerOpenParam()
     GUI:SetLayerOpenParam(nil)
+    StallInfo._layer = GUI:GetWindow(nil, UIConst.LAYERID.StallLayerGUI)
     if not StallInfo._layer then
         Stall.InitData(data)
         Stall.InitUI()

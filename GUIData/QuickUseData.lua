@@ -234,7 +234,7 @@ function QuickUseData.GetQuickUseItemTotalCount()
     local size = QuickUseData._quickUseSize or 6
     local count = 0
     for i = 1, size do
-        if QuickUseData._quickUseList[i]then
+        if QuickUseData._quickUseList[i] then
             count = count + 1
         end
     end

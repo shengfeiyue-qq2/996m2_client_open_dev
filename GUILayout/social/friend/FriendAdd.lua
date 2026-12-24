@@ -2,7 +2,7 @@ FriendAdd = {}
 
 function FriendAdd.main()
     local parent = GUI:Win_Create(UIConst.LAYERID.FriendAddGUI, 0, 0, 0, 0, false, false, true, true)
-    GUI:LoadExport(parent, "social/friend/friend_addfriend")
+    GUI:LoadExport(parent, SL:GetValue("IS_PC_OPER_MODE") and "social/friend/friend_addfriend_win32" or "social/friend/friend_addfriend")
     FriendAdd._ui = GUI:ui_delegate(parent)
 
     local posX = SL:GetValue("SCREEN_WIDTH") / 2

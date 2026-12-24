@@ -99,7 +99,7 @@ local attTypeTag = {
 }
 
 function ItemTips.main()
-    local parent = GUI:Win_Create(UIConst.LAYERID.ItemTipsGUI, 0, 0, 0, 0, nil, nil, nil, nil, nil, nil, GUIDefine.UIZ.MOUSE)
+    local parent = GUI:Win_Create(UIConst.LAYERID.ItemTipsGUI, 0, 0, 0, 0, nil, nil, nil, nil, nil, nil, GUIDefine.UIZ.TOBOX)
     local data   = GUI:GetLayerOpenParam()
     GUI:SetLayerOpenParam(nil)
     ItemTips._data = data
@@ -177,12 +177,13 @@ function ItemTips.main()
     local config = GUIDefineEx.TipsTypeConfig[type] or {}
     ItemTips._config = config
     ItemTips.InitTips()
-
-    GUI:Win_SetCloseCB(parent, ItemTips.OnClose)
     
     -- 注册监听Tips鼠标滚动
     SL:RegisterLUAEvent(LUA_EVENT_ITEMTIPS_MOUSE_SCROLL, "ItemTips", ItemTips.OnMouseScroll)
-    SL:RegisterLUAEvent(LUA_EVENT_USERINPUT_EVENT_NOTICE, "ItemTips", function ()
+    SL:RegisterLUAEvent(LUA_EVENT_USERINPUT_EVENT_NOTICE, "ItemTips", function(isTouchEvent)
+        if isTouchEvent then
+            return
+        end
         GUI:Win_Close(parent)
     end)
     --注册监听道具时间刷新
@@ -2350,6 +2351,85 @@ function ItemTips.CreateInlayAttrWidget(param)
     end
 
     return widget
+end
+
+-- 已穿戴装备位属性
+function ItemTips.CreateEquipPosAttrWidget(param)
+    local isItem = param and param.tip_isItem
+    if isItem then
+        return
+    end
+
+    -- 仅已穿戴装备显示
+    local itemData = param and param.tip_itemData
+    if not itemData or not itemData.Where or itemData.Where < 0 then
+        return
+    end
+
+    -- 数据源: 查看他人/英雄/自己
+    local attrStr
+    if _lookPlayer then
+        attrStr = LookPlayerData.GetEquipPosAttrValueByPosId(itemData.Where)
+    elseif _isHero then
+        attrStr = HeroEquipData.GetEquipPosAttrValueByPosId(itemData.Where)
+    else
+        attrStr = EquipData.GetEquipPosAttrValueByPosId(itemData.Where)
+    end
+    if not attrStr or attrStr == "" then
+        return
+    end
+
+    -- 解析装备位属性
+    local attList = GUIFunction:ParseItemBaseAtt(attrStr, ItemTips._job)
+
+    -- 同id属性值叠加(不同组可能加同一属性)
+    local sumMap = {}
+    local sumList = {}
+    for _, att in ipairs(attList) do
+        local attId = att.id
+        local attValue = tonumber(att.value) or 0
+        if sumMap[attId] then
+            sumMap[attId].value = (tonumber(sumMap[attId].value) or 0) + attValue
+        else
+            sumMap[attId] = {id = attId, value = attValue}
+            sumList[#sumList + 1] = sumMap[attId]
+        end
+    end
+
+    local attShow = GUIFunction:GetAttDataShow(sumList, nil, true)
+    if not attShow or not next(attShow) then
+        return
+    end
+
+    -- 属性排序
+    local showList = {}
+    for id, v in pairs(attShow) do
+        v.id = id
+        local originId = getAttOriginId(id)
+        local attConfig = SL:GetValue("ATTR_CONFIG", originId)
+        v.sort = attConfig and attConfig.sort or originId + 1000
+        showList[#showList + 1] = v
+    end
+    table.sort(showList, function(a, b)
+        return a.sort < b.sort
+    end)
+
+    local titleName = ItemTips._showTitleList[5] and ItemTips._showTitleList[5].name or "[装备位属性]："
+    local titleColor = ItemTips._showTitleList[5] and ItemTips._showTitleList[5].color or 154
+    local richStrList = {
+        string.format("<font color='%s'>%s</font>", SL:GetHexColorByStyleId(titleColor), titleName)
+    }
+    for _, v in ipairs(showList) do
+        local oneStr = getAlignAttrStr(v)
+        local color = tonumber(v.color)
+        if color and color > 0 then
+            oneStr = string.format("<font color='%s'>%s</font>", SL:GetHexColorByStyleId(color), oneStr)
+        end
+        richStrList[#richStrList + 1] = oneStr
+    end
+
+    local rich_equippos_attr = GUI:RichText_Create(-1, "rich_equippos_attr", 0, 0, table.concat(richStrList, "<br>"), ItemTips._richWid, fontSize, "#FFFFFF", vspace, nil, fontPath)
+    return rich_equippos_attr
 end
 
 -- 套装

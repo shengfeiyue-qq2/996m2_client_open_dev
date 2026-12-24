@@ -4,15 +4,20 @@ local fixMinPrice = 1
 local fixMaxPrice = 2000000000
 
 local function getCurrentNumConfig()
-    if ExchangePutin._numAble then
+    if ExchangePutin._numAble == 1 then
         return {
-            numKey = "_itemNum",
+            numKey = "itemNum",
             uiTextKey = "Text_itemNum"
         }
-    else
+    elseif ExchangePutin._numAble == 2 then
         return {
-            numKey = "_minSinglePrice",
+            numKey = "singlePrice",
             uiTextKey = "Text_single"
+        }
+    elseif ExchangePutin._numAble == 3 then  
+        return {
+            numKey = "groupNum",
+            uiTextKey = "Text_group"
         }
     end
 end
@@ -23,7 +28,7 @@ local function setNumAndRefresh(numKey, value)
     ExchangePutin.RefreshShowInput()
 end
 
-local function insertLimitMinBuyPrice(index, minPrice, maxPrice, minNum, maxNum)
+local function insertLimitMinBuyPrice(index, minPrice, maxPrice, minGroupNum, maxNum)
     local name = SL:GetValue("ITEM_NAME", index)
     local itemData = SL:GetValue("ITEM_DATA", index)
     table.insert(ExchangePutin._limitMinBuyPrices, {
@@ -31,9 +36,9 @@ local function insertLimitMinBuyPrice(index, minPrice, maxPrice, minNum, maxNum)
         name = name,
         minPrice = minPrice,
         maxPrice = maxPrice,
-        minNum = minNum,
+        minGroupNum = minGroupNum,-- 单组最小出售数量
         maxNum = maxNum,
-        item = itemData
+        item = itemData,
     })
 end
 
@@ -52,10 +57,12 @@ function ExchangePutin.main()
     GUI:setPosition(ExchangePutin._ui["Panel_2"], screenW / 2, posY)
     GUI:setContentSize(ExchangePutin._ui["Panel_1"], screenW, screenH)
 
-    ExchangePutin._numAble        = true  --默认键盘输入数量
-    ExchangePutin._singlePricAble        = false
+    ExchangePutin._numAble        = 1  --默认键盘输入单组数量
     ExchangePutin._isShowCurrency = false
     ExchangePutin._currencyIndex  = 1         -- 货币索引
+    ExchangePutin.itemNum        = 1         -- 单组数量
+    ExchangePutin.singlePrice    = 1         -- 单组价格
+    ExchangePutin.groupNum       = 1         -- 出售组数
 
     -- 物品配置不同货币单价
     ExchangePutin._limitMinBuyPrices = {}
@@ -63,18 +70,16 @@ function ExchangePutin.main()
     local curItemData = SL:GetValue("ITEM_DATA", itemData.Index)
     local currencyStr = itemData.JiaoYiSuoLimit
 
-
     if currencyStr and string.len(currencyStr) > 0 then
         local currencyParts = string.split(currencyStr, "&")
-        local minBuyNum = 1
+        local minGroupNum = 1
         local maxBuyNum = itemData.OverLap
-
         if currencyParts[2] then
             local numParamParts = string.split(currencyParts[2], "#")
             local param2_1 = tonumber(numParamParts[1]) or maxBuyNum
-            local param2_2 = tonumber(numParamParts[2]) or minBuyNum
+            local param2_2 = tonumber(numParamParts[2]) or minGroupNum
             
-            minBuyNum = param2_2
+            minGroupNum = param2_2
             maxBuyNum = math.min(maxBuyNum, param2_1)
         end
         if currencyParts[1] then
@@ -87,7 +92,7 @@ function ExchangePutin.main()
                 if not (itemIndex and itemMaxPrice and itemMinPrice) then
                     goto continue
                 end
-                insertLimitMinBuyPrice(itemIndex, itemMinPrice, itemMaxPrice, minBuyNum, maxBuyNum)
+                insertLimitMinBuyPrice(itemIndex, itemMinPrice, itemMaxPrice, minGroupNum, maxBuyNum)
                 ::continue::
             end
         end
@@ -99,50 +104,57 @@ function ExchangePutin.main()
         GUI:Win_Close(parent)
     end)
     
-    GUI:addOnClickEvent(ExchangePutin._ui["Button_num"], function()--选择输入数量
-        if ExchangePutin._numAble then
-            return 
-        end
-        ExchangePutin._numAble = not ExchangePutin._numAble
-        ExchangePutin._singlePricAble = not ExchangePutin._singlePricAble
+    GUI:addOnClickEvent(ExchangePutin._ui["Button_cancel"], function()
+        GUI:Win_Close(parent)
+    end)
+    
+    GUI:addOnClickEvent(ExchangePutin._ui["Button_num"], function()--选择输入单价数量
+        ExchangePutin._numAble = 1
         ExchangePutin.UpdateSlectedModulus()
     end)
 
-    GUI:addOnClickEvent(ExchangePutin._ui["Button_single"], function()--选择输入单价
-         if ExchangePutin._singlePricAble then
-            return 
-        end
-        ExchangePutin._singlePricAble = not ExchangePutin._singlePricAble
-        ExchangePutin._numAble = not ExchangePutin._numAble
+    GUI:addOnClickEvent(ExchangePutin._ui["Button_single"], function()--选择输入单组价格
+        ExchangePutin._numAble = 2
+        ExchangePutin.UpdateSlectedModulus()
+    end)
+
+    GUI:addOnClickEvent(ExchangePutin._ui["Button_group"], function()--选择输入出售组数
+        ExchangePutin._numAble = 3
         ExchangePutin.UpdateSlectedModulus()
     end)
 
     local function updateExchangeUI()
-        GUI:Text_setString(ExchangePutin._ui["Text_itemNum"], ExchangePutin._itemNum)
-        GUI:Text_setString(ExchangePutin._ui["Text_total"], ExchangePutin._itemNum * ExchangePutin._minSinglePrice)
-        GUI:Text_setString(ExchangePutin._ui["Text_single"], ExchangePutin._minSinglePrice)
-        if ExchangePutin._numAble then
-            GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin._itemNum .. "/" .. ExchangePutin._maxItemNum)
+        GUI:Text_setString(ExchangePutin._ui["Text_itemNum"], ExchangePutin.itemNum)
+        GUI:Text_setString(ExchangePutin._ui["Text_total"], ExchangePutin.groupNum * ExchangePutin.singlePrice)
+        GUI:Text_setString(ExchangePutin._ui["Text_single"], ExchangePutin.singlePrice)
+        GUI:Text_setString(ExchangePutin._ui["Text_group"], ExchangePutin.groupNum)
+        if ExchangePutin._numAble == 1 then
+            GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin.itemNum)
+        elseif ExchangePutin._numAble == 2 then
+            GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin.singlePrice)
         else
-            GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin._minSinglePrice)
+            local num = math.floor(ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum/ExchangePutin.itemNum)
+            GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin.groupNum .. "/" .. num)
         end
     end
 
 
     GUI:addOnClickEvent(ExchangePutin._ui["Button_countadd"], function()
-        if ExchangePutin._numAble then
-            if tonumber(ExchangePutin._itemNum)* tonumber(ExchangePutin._minSinglePrice) >= fixMaxPrice then
-                return 
+        if ExchangePutin._numAble == 1 then
+            ExchangePutin.itemNum = ExchangePutin.itemNum + 1
+            if ExchangePutin.itemNum > ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum then
+                ExchangePutin.itemNum = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum
             end
-            ExchangePutin._itemNum = ExchangePutin._itemNum + 1
-            if ExchangePutin._itemNum > ExchangePutin._maxItemNum then
-                ExchangePutin._itemNum = ExchangePutin._maxItemNum
+        elseif ExchangePutin._numAble == 2 then
+            ExchangePutin.singlePrice = ExchangePutin.singlePrice + 1
+            if ExchangePutin.singlePrice > ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxPrice then
+                ExchangePutin.singlePrice = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxPrice
             end
-        else
-            ExchangePutin._minSinglePrice = ExchangePutin._minSinglePrice + 1
-            local maxPrice = fixMaxPrice / ExchangePutin._itemNum
-            if ExchangePutin._minSinglePrice > maxPrice then
-                ExchangePutin._minSinglePrice = math.ceil(maxPrice)
+        elseif ExchangePutin._numAble == 3 then
+            ExchangePutin.groupNum = ExchangePutin.groupNum + 1
+            local num = math.floor(ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum/ExchangePutin.itemNum)
+            if ExchangePutin.groupNum >  num then
+                ExchangePutin.groupNum = num
             end
         end
         updateExchangeUI()
@@ -150,15 +162,21 @@ function ExchangePutin.main()
 
 
     GUI:addOnClickEvent(ExchangePutin._ui["Button_countsub"], function()
-        if ExchangePutin._numAble then
-            ExchangePutin._itemNum = ExchangePutin._itemNum - 1
-            if ExchangePutin._itemNum <= 0 then
-                ExchangePutin._itemNum = 1
+        if ExchangePutin._numAble == 1 then
+            ExchangePutin.itemNum = ExchangePutin.itemNum - 1
+            if ExchangePutin.itemNum <= ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minGroupNum then
+                ExchangePutin.itemNum = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minGroupNum
             end
-        else
-            ExchangePutin._minSinglePrice = ExchangePutin._minSinglePrice - 1
-            if ExchangePutin._minSinglePrice <= 0 then
-                ExchangePutin._minSinglePrice = 1
+        elseif ExchangePutin._numAble == 2 then
+            ExchangePutin.singlePrice = ExchangePutin.singlePrice - 1
+            if ExchangePutin.singlePrice <= ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minPrice then
+                ExchangePutin.singlePrice = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minPrice
+            end
+        elseif ExchangePutin._numAble == 3 then
+            ExchangePutin.groupNum = ExchangePutin.groupNum - 1
+            local num = math.floor(ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum/ExchangePutin.itemNum)
+            if ExchangePutin.groupNum <= 0   then
+                ExchangePutin.groupNum = 1
             end
         end
         updateExchangeUI()
@@ -171,12 +189,11 @@ function ExchangePutin.main()
         if not itemData then
             return
         end
-
-
         -- 数量
         local inputCount = tonumber(GUI:Text_getString(ExchangePutin._ui["Text_itemNum"])) or 0
-        if inputCount < ExchangePutin._currcies[ExchangePutin._currencyIndex].minNum then
-            SL:ShowSystemTips("小于最低上架数量")
+        local minLimitNum = ExchangePutin._currcies[ExchangePutin._currencyIndex].minGroupNum
+        if inputCount < minLimitNum then
+            SL:ShowSystemTips("小于最低上架数量"..minLimitNum)
             return
         end
         if inputCount > ExchangePutin._currcies[ExchangePutin._currencyIndex].maxNum then
@@ -197,7 +214,19 @@ function ExchangePutin.main()
             return
         end
 
-        SL:RequestExchangePutInItem(itemData.MakeIndex, inputCount,inputBuyPrice, currencyID)        
+        --出售组数
+        local inputGroupNum = tonumber(GUI:Text_getString(ExchangePutin._ui["Text_group"])) or 0
+        if inputGroupNum < 1 then
+            SL:ShowSystemTips("小于最低上架组数")
+            return
+        end
+        local max_groupNum = math.floor(ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum/ExchangePutin.itemNum) 
+        if inputGroupNum > max_groupNum then
+            SL:ShowSystemTips("超出最高上架组数")
+            return
+        end
+
+        SL:RequestExchangePutInItem(itemData.MakeIndex, inputGroupNum ,inputBuyPrice, currencyID,inputCount)        
     end)
 
     -- item icon
@@ -209,9 +238,10 @@ function ExchangePutin.main()
     GUI:setAnchorPoint(goodsItem, 0.5, 0.5)
     -- name
     GUI:Text_setString(ExchangePutin._ui["Text_name"], itemData.Name)
-    GUI:Text_setString(ExchangePutin._ui["Text_itemNum"], ExchangePutin._itemNum)
-    GUI:Text_setString(ExchangePutin._ui["Text_single"], ExchangePutin._minSinglePrice)
-    GUI:Text_setString(ExchangePutin._ui["Text_total"], ExchangePutin._itemNum*ExchangePutin._minSinglePrice)
+    GUI:Text_setString(ExchangePutin._ui["Text_itemNum"], ExchangePutin.itemNum)
+    GUI:Text_setString(ExchangePutin._ui["Text_single"], ExchangePutin.singlePrice)
+    GUI:Text_setString(ExchangePutin._ui["Text_group"], ExchangePutin.groupNum)
+    GUI:Text_setString(ExchangePutin._ui["Text_total"], ExchangePutin.singlePrice*ExchangePutin.groupNum)
 
 
     -- 出售货币
@@ -234,20 +264,24 @@ function ExchangePutin.main()
 end
 
 function ExchangePutin.UpdateCurrencyPrice()
-    ExchangePutin._itemNum     = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minNum or 1
-    ExchangePutin._maxItemNum     = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum or 100
-    ExchangePutin._minSinglePrice = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minPrice or 1
-    ExchangePutin._maxSinglePrice = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxPrice or 10000000000
+    ExchangePutin.itemNum        = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minGroupNum or 1 
+    ExchangePutin.singlePrice    = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minPrice or 1       
+    ExchangePutin.groupNum       = 1        -- 出售组数
 
-    GUI:Text_setString(ExchangePutin._ui["Text_itemNum"], ExchangePutin._itemNum)
-    GUI:Text_setString(ExchangePutin._ui["Text_total"],ExchangePutin._itemNum*ExchangePutin._minSinglePrice)
-    GUI:Text_setString(ExchangePutin._ui["Text_single"], ExchangePutin._minSinglePrice)
-    if ExchangePutin._numAble then
-        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], string.format("%s/%s", ExchangePutin._itemNum, ExchangePutin._maxItemNum))
-    else
-        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin._minSinglePrice)
+    GUI:Text_setString(ExchangePutin._ui["Text_itemNum"], ExchangePutin.itemNum)
+    GUI:Text_setString(ExchangePutin._ui["Text_total"],ExchangePutin.itemNum*ExchangePutin.singlePrice)
+    GUI:Text_setString(ExchangePutin._ui["Text_single"], ExchangePutin.singlePrice)
+    GUI:Text_setString(ExchangePutin._ui["Text_group"], ExchangePutin.groupNum)
+    if ExchangePutin._numAble == 1 then
+        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"],ExchangePutin.itemNum )
+    elseif ExchangePutin._numAble == 2 then
+        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin.singlePrice)
+    elseif ExchangePutin._numAble == 3 then
+        local curgroup =math.floor(ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum/ExchangePutin.itemNum) 
+        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], string.format("%s/%s", ExchangePutin.groupNum, curgroup))
     end 
-    GUI:Text_setString(ExchangePutin._ui["Text_price_4"], ExchangePutin._minSinglePrice and (ExchangePutin._minSinglePrice..ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].name) or "暂无")
+    local price = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minPrice
+    GUI:Text_setString(ExchangePutin._ui["Text_price_4"], price and (price..ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].name) or "暂无")
 end
 
 
@@ -261,15 +295,20 @@ function ExchangePutin.InitCalculatorBtn( ... )
         local newNum = tonumber(newNumStr) or 0
 
         local isValid = true
-        if ExchangePutin._numAble then
-            if newNum > ExchangePutin._maxItemNum or newNum* tonumber(ExchangePutin._minSinglePrice) > fixMaxPrice then
-                SL:ShowSystemTips("请输入有效数量")
+        if ExchangePutin._numAble == 1 then
+            if newNum > ExchangePutin._currcies[ExchangePutin._currencyIndex].maxNum  then
+                SL:ShowSystemTips("请输入合理数量")
                 isValid = false
             end
-        else
-            local totalPrice = newNum * tonumber(ExchangePutin._itemNum)
-            if totalPrice > fixMaxPrice then
-                SL:ShowSystemTips("请输入有效数量")
+        elseif ExchangePutin._numAble == 2 then
+            if newNum > ExchangePutin._currcies[ExchangePutin._currencyIndex].maxPrice  then
+                SL:ShowSystemTips("请输入合理价格")
+                isValid = false
+            end
+        elseif ExchangePutin._numAble == 3 then
+            local num = math.floor(ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum / ExchangePutin.itemNum)
+            if newNum > num or newNum < 1 then
+                SL:ShowSystemTips("请输入合理组数")
                 isValid = false
             end
         end
@@ -290,12 +329,18 @@ function ExchangePutin.InitCalculatorBtn( ... )
         local currentNum = tonumber(ExchangePutin[config.numKey]) or 0
         local newNum = currentNum + addValue
 
-        if ExchangePutin._numAble then
-            newNum = math.min(newNum, ExchangePutin._maxItemNum)
+        if ExchangePutin._numAble == 1 then
+            if newNum >  ExchangePutin._currcies[ExchangePutin._currencyIndex].maxNum then
+                newNum = ExchangePutin._currcies[ExchangePutin._currencyIndex].maxNum
+            end
+        elseif ExchangePutin._numAble == 2 then
+            if newNum >  ExchangePutin._currcies[ExchangePutin._currencyIndex].maxPrice then
+                newNum = ExchangePutin._currcies[ExchangePutin._currencyIndex].maxPrice
+            end
         else
-            local totalPrice = newNum * (tonumber(ExchangePutin._itemNum) or 0)
-            if totalPrice > fixMaxPrice then
-                newNum = fixMinPrice
+            local num = math.floor(ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum / ExchangePutin.itemNum)
+            if newNum >  num then
+                newNum = num
             end
         end
 
@@ -304,7 +349,11 @@ function ExchangePutin.InitCalculatorBtn( ... )
 
     local function RefNum()
         local config = getCurrentNumConfig()
-        setNumAndRefresh(config.numKey, 0)
+        local value = 0
+        if ExchangePutin._numAble == 1 then
+            value = ExchangePutin._currcies[ExchangePutin._currencyIndex].minGroupNum
+        end
+        setNumAndRefresh(config.numKey, value)
     end
 
     local function SubNum( ... )
@@ -319,11 +368,13 @@ function ExchangePutin.InitCalculatorBtn( ... )
     local function MaxNum()
         local config = getCurrentNumConfig()
         local maxValue = 0
-        
-        if ExchangePutin._numAble then
-            maxValue = ExchangePutin._maxItemNum
+        if ExchangePutin._numAble == 1 then
+            maxValue = ExchangePutin._currcies[ExchangePutin._currencyIndex].maxNum
+        elseif ExchangePutin._numAble == 2 then
+            maxValue = ExchangePutin._currcies[ExchangePutin._currencyIndex].maxPrice
         else
-            maxValue = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxPrice
+            local num = math.floor(ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum / ExchangePutin.itemNum)
+            maxValue = num
         end
 
         setNumAndRefresh(config.numKey, maxValue)
@@ -333,10 +384,12 @@ function ExchangePutin.InitCalculatorBtn( ... )
     local function MinNum()
         local config = getCurrentNumConfig()
         local minValue = 0
-        if ExchangePutin._numAble then
-            minValue = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minNum
+        if ExchangePutin._numAble == 1 then
+            minValue = ExchangePutin._currcies[ExchangePutin._currencyIndex].minGroupNum
+        elseif ExchangePutin._numAble == 2 then
+            minValue = ExchangePutin._currcies[ExchangePutin._currencyIndex].minPrice
         else
-            minValue = ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].minPrice
+            minValue = 1
         end
         setNumAndRefresh(config.numKey, minValue)
     end
@@ -376,31 +429,43 @@ function ExchangePutin.InitCalculatorBtn( ... )
 end
 
 function ExchangePutin.RefreshShowInput( ... )
-    local itemNum = ExchangePutin._itemNum or "0"
-    local minSinglePrice = ExchangePutin._minSinglePrice or "0"
-    local total = tonumber(itemNum) * tonumber(minSinglePrice) or 0
+    local itemNum = ExchangePutin.itemNum or 0
+    local singlePrice = ExchangePutin.singlePrice or 0
+    local groupNum = ExchangePutin.groupNum or 0
+    local max_groupNum = math.floor(ExchangePutin._currcies[ExchangePutin._currencyIndex].maxNum/ExchangePutin.itemNum)
+    groupNum = tonumber(groupNum) > tonumber(max_groupNum) and max_groupNum or groupNum
+    ExchangePutin.groupNum = groupNum
+    local total = tonumber(groupNum) * tonumber(singlePrice) or 0
 
-    if ExchangePutin._numAble then
+    if ExchangePutin._numAble == 1 then
         GUI:Text_setString(ExchangePutin._ui["Text_itemNum"], itemNum)
         GUI:Text_setString(ExchangePutin._ui["Text_total"], total)
-        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], 
-            string.format("%s/%s", itemNum, ExchangePutin._maxItemNum))
-    else
-        GUI:Text_setString(ExchangePutin._ui["Text_single"], minSinglePrice)
+        GUI:Text_setString(ExchangePutin._ui["Text_group"], groupNum)
+        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], itemNum)
+    elseif ExchangePutin._numAble == 2 then
+        GUI:Text_setString(ExchangePutin._ui["Text_single"], singlePrice)
         GUI:Text_setString(ExchangePutin._ui["Text_total"], total)
-        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], minSinglePrice)
+        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], singlePrice)
+    else
+        GUI:Text_setString(ExchangePutin._ui["Text_total"], total)
+        GUI:Text_setString(ExchangePutin._ui["Text_group"], groupNum)
+        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], string.format("%s/%s", groupNum, max_groupNum))
     end
 end
 
 
 
 function ExchangePutin.UpdateSlectedModulus()
-    GUI:setVisible(ExchangePutin._ui["Image_23"],ExchangePutin._numAble)
-    GUI:setVisible(ExchangePutin._ui["Image_25"],ExchangePutin._singlePricAble )
-    if ExchangePutin._numAble then
-        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin._itemNum.."/"..ExchangePutin._maxItemNum)
-    else        
-        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin._minSinglePrice)
+    for i =1 ,3 do
+        GUI:setVisible(ExchangePutin._ui["Image_"..i],ExchangePutin._numAble == i)
+    end
+    if ExchangePutin._numAble == 1 then
+        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin.itemNum)
+    elseif ExchangePutin._numAble == 2 then
+        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin.singlePrice)
+    else
+        local curgroup =math.floor(ExchangePutin._limitMinBuyPrices[ExchangePutin._currencyIndex].maxNum/ExchangePutin.itemNum) 
+        GUI:Text_setString(ExchangePutin._ui["Text_selectnum"], ExchangePutin.groupNum.."/"..curgroup)
     end
 end
 
@@ -496,7 +561,6 @@ function ExchangePutin.ShowItemPrice(data)
         return 
     end
     local currentCurrency = ExchangePutin._currcies[ExchangePutin._currencyIndex]
-    local name = SL:GetValue("ITEM_NAME", data.iconType)
     GUI:Text_setString(ExchangePutin._ui["Text_price_2"], data.newPrice == 0 and "暂无" or (data.newPrice..currentCurrency.name))
 end
 

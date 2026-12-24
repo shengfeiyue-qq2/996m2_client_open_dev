@@ -75,7 +75,7 @@ function ui.init(parent)
 	GUI:Text_enableOutline(Text_1, "#000000", 1)
 
 	-- Create Text_1_0
-	local Text_1_0 = GUI:Text_Create(Panel_items, "Text_1_0", 214.00, 338.00, 16, "#ffffff", [[数量]])
+	local Text_1_0 = GUI:Text_Create(Panel_items, "Text_1_0", 244.00, 338.00, 16, "#ffffff", [[组价格]])
 	GUI:setAnchorPoint(Text_1_0, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_1_0, false)
 	GUI:setTag(Text_1_0, 101)
@@ -95,26 +95,27 @@ function ui.init(parent)
 	GUI:setTag(Image_filter_c, -1)
 
 	-- Create Text_1_2_1
-	local Text_1_2_1 = GUI:Text_Create(Panel_items, "Text_1_2_1", 309.00, 338.00, 16, "#ffffff", [[单价]])
+	local Text_1_2_1 = GUI:Text_Create(Panel_items, "Text_1_2_1", 330.00, 338.00, 16, "#ffffff", [[组数量]])
 	GUI:setAnchorPoint(Text_1_2_1, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_1_2_1, false)
-	GUI:setTag(Text_1_2_1, 103)
+	GUI:setTag(Text_1_2_1, 104)
 	GUI:Text_enableOutline(Text_1_2_1, "#000000", 1)
 
 	-- Create Image_sort_s
 	local Image_sort_s = GUI:Image_Create(Text_1_2_1, "Image_sort_s", 32.00, -2.00, "res/public/btn_szjm_01_3.png")
 	GUI:setTouchEnabled(Image_sort_s, true)
 	GUI:setTag(Image_sort_s, -1)
+	GUI:setVisible(Image_sort_s, false)
 
 	-- Create Text_1_2_2
-	local Text_1_2_2 = GUI:Text_Create(Panel_items, "Text_1_2_2", 408.00, 338.00, 16, "#ffffff", [[总价]])
+	local Text_1_2_2 = GUI:Text_Create(Panel_items, "Text_1_2_2", 408.00, 338.00, 16, "#ffffff", [[每组数量]])
 	GUI:setAnchorPoint(Text_1_2_2, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_1_2_2, false)
-	GUI:setTag(Text_1_2_2, 103)
+	GUI:setTag(Text_1_2_2, 105)
 	GUI:Text_enableOutline(Text_1_2_2, "#000000", 1)
 
 	-- Create Image_sort_t
-	local Image_sort_t = GUI:Image_Create(Text_1_2_2, "Image_sort_t", 32.00, -2.00, "res/public/btn_szjm_01_3.png")
+	local Image_sort_t = GUI:Image_Create(Text_1_2_2, "Image_sort_t", 66.00, -2.00, "res/public/btn_szjm_01_3.png")
 	GUI:setTouchEnabled(Image_sort_t, true)
 	GUI:setTag(Image_sort_t, -1)
 
@@ -122,7 +123,7 @@ function ui.init(parent)
 	local Text_1_2_3 = GUI:Text_Create(Panel_items, "Text_1_2_3", 562.00, 338.00, 16, "#ffffff", [[操作]])
 	GUI:setAnchorPoint(Text_1_2_3, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_1_2_3, false)
-	GUI:setTag(Text_1_2_3, 103)
+	GUI:setTag(Text_1_2_3, 106)
 	GUI:Text_enableOutline(Text_1_2_3, "#000000", 1)
 
 	-- Create ListView_items
@@ -153,6 +154,13 @@ function ui.init(parent)
 	GUI:setAnchorPoint(ListView_filter_c, 0.50, 0.00)
 	GUI:setTouchEnabled(ListView_filter_c, false)
 	GUI:setTag(ListView_filter_c, 46)
+
+	-- Create Text_3
+	local Text_3 = GUI:Text_Create(Panel_items, "Text_3", 170.00, 338.00, 16, "#ffffff", [[单价]])
+	GUI:setAnchorPoint(Text_3, 0.50, 0.50)
+	GUI:setTouchEnabled(Text_3, false)
+	GUI:setTag(Text_3, 107)
+	GUI:Text_enableOutline(Text_3, "#000000", 1)
 
 	-- Create Panel_bottom
 	local Panel_bottom = GUI:Layout_Create(Panel_1, "Panel_bottom", 732.00, 0.00, 732.00, 48.00, false)

@@ -19,7 +19,7 @@ function ui.init(parent)
 	GUI:setTag(ImgBg, -1)
 
 	-- Create EditInput
-	local EditInput = GUI:TextInput_Create(Panel_cell, "EditInput", 120.00, 15.00, 200.00, 20.00, 14)
+	local EditInput = GUI:TextInput_Create(Panel_cell, "EditInput", 122.00, 15.00, 196.00, 20.00, 14)
 	GUI:TextInput_setString(EditInput, "")
 	GUI:TextInput_setFontColor(EditInput, "#ffffff")
 	GUI:setChineseName(EditInput, "行会_称谓_输入框")

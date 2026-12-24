@@ -115,11 +115,19 @@ function NPCStore.GetPageBeginAndEnd()
     return beginIndex, endIndex
 end
 
+function NPCStore.GetRowItemCell()
+    local tempWidget = GUI:Widget_Create(-1, "tempWidget", 0, 0)
+    GUI:LoadExport(tempWidget, SL:GetValue("IS_PC_OPER_MODE") and "npc/npc_store_row_cell_win32" or "npc/npc_store_row_cell")
+    local itemCell = GUI:getChildByName(tempWidget, "Panel_item")
+    GUI:removeFromParent(itemCell)
+    return itemCell
+end
+
 function NPCStore.CreateItemsListCell(data, key, select_data)
     local row, col = NPCStore.GetItemRowAndCol(key)
     local cell = nil
     if col == 1 then
-        cell = GUI:Clone(GUI:getChildByName(NPCStore._customize_panel, "Panel_item"))
+        cell = NPCStore.GetRowItemCell()
     else
         cell = GUI:ListView_getItemByIndex(NPCStore.list, row - 1)
     end

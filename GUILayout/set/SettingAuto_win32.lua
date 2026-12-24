@@ -145,7 +145,7 @@ function SettingAuto.CreateInput2ClickCell(parent, data)
     GUI:Text_enableOutline(Text_desc_0, "#000000", 1)
 
     -- 输入框背景
-    local Image_2 = GUI:Image_Create(Panel_Layout, "Image_2", 45, 26, "res/private/new_setting/textBg.png")
+    local Image_2 = GUI:Image_Create(Panel_Layout, "Image_2", 45, 27, "res/private/new_setting/textBg.png")
     GUI:Image_setScale9Slice(Image_2, 9, 9, 9, 9)
     GUI:setContentSize(Image_2, 28, 28)
     GUI:setIgnoreContentAdaptWithSize(Image_2, false)
@@ -184,7 +184,7 @@ function SettingAuto.CreateInput2ClickCell(parent, data)
     local enable = values[1] == 1
     local count = values[2] or 0
     --输入框
-    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 12, 15, 26, 26, 12)
+    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 13, 10, 26, 24, 12)
     GUI:setAnchorPoint(TextField_input, 0.5, 0.5)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 2)
@@ -347,7 +347,7 @@ function SettingAuto.CreateClickInputListCell(parent, data)
     local index = tonumber(values[3])  --物品index
 
     --输入框
-    local TextField_input = GUI:TextInput_Create(Image_bg, "TextField_input", 13, 14, 29, 26, 12)
+    local TextField_input = GUI:TextInput_Create(Image_bg, "TextField_input", 15, 10, 29, 24, 12)
     GUI:setAnchorPoint(TextField_input, 0.5, 0.5)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 3)
@@ -504,7 +504,7 @@ function SettingAuto.CreateClickInput2ListCell(parent, data)
     end)
 
     --输入框1
-    local TextField_input = GUI:TextInput_Create(Image_bg, "TextField_input", 15, 14, 26, 26, 12)
+    local TextField_input = GUI:TextInput_Create(Image_bg, "TextField_input", 15, 10, 26, 24, 12)
     GUI:setAnchorPoint(TextField_input, 0.5, 0.5)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 2)
@@ -520,7 +520,7 @@ function SettingAuto.CreateClickInput2ListCell(parent, data)
         end
     end)
     --输入框2
-    local TextField_input2 = GUI:TextInput_Create(Image_bg2, "TextField_input2", 15, 14, 26, 26, 12)
+    local TextField_input2 = GUI:TextInput_Create(Image_bg2, "TextField_input2", 15, 10, 26, 24, 12)
     GUI:setAnchorPoint(TextField_input2, 0.5, 0.5)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input2, 1)
     GUI:TextInput_setMaxLength(TextField_input2, 3)
@@ -623,7 +623,7 @@ function SettingAuto.CreateClickInpuCell(parent, data)
     local count = values[2] or 8 --数量
 
     --输入框
-    local TextField_input = GUI:TextInput_Create(Image_bg, "TextField_input", 15, 14, 26, 26, 12)
+    local TextField_input = GUI:TextInput_Create(Image_bg, "TextField_input", 15, 10, 26, 24, 12)
     GUI:setAnchorPoint(TextField_input, 0.5, 0.5)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 10)

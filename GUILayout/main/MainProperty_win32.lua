@@ -208,7 +208,7 @@ function MainProperty.InitAdapet()
 
         local sizeW = PCShowSelectChannels and GUI:getContentSize(MainProperty._ui["Button_channel"]).width or 0
         local TextField_input = MainProperty._ui["TextField_input"]
-        GUI:setPositionX(TextField_input, 14 + sizeW)
+        GUI:setPositionX(TextField_input, 16 + sizeW)
         GUI:setContentSize(TextField_input, MainProperty._ChatItemWidth - sizeW, GUI:getContentSize(TextField_input).height)
 
         return
@@ -248,7 +248,7 @@ function MainProperty.InitAdapet()
 
     local sizeW = PCShowSelectChannels and GUI:getContentSize(MainProperty._ui["Button_channel"]).width or 0
     local TextField_input = MainProperty._ui["TextField_input"]
-    GUI:setPositionX(TextField_input, 14 + sizeW)
+    GUI:setPositionX(TextField_input, 16 + sizeW)
     GUI:setContentSize(TextField_input, chatListWid - sizeW, GUI:getContentSize(TextField_input).height)
 
     GUI:setPositionX(MainProperty._ui["Panel_exit_funcs"], contentWidth - 8)

@@ -1160,7 +1160,7 @@ function MainProperty.RefreshSfxShowPercent()
     if roleLevel < 28 and roleJob == 0 then -- 战士等级小于28 显示全血
         if MainProperty._ui["Panel_hp_sfx"] and MainProperty._ui["Panel_mp_sfx"] then
             GUI:setVisible(MainProperty._ui["Panel_hp_sfx"], false)
-            GUI:setVisible(MainProperty._ui["Panel_hp_sfx"], false)
+            GUI:setVisible(MainProperty._ui["Panel_mp_sfx"], false)
             GUI:setVisible(MainProperty._ui["Panel_fhp_sfx"], true)
         end
     else

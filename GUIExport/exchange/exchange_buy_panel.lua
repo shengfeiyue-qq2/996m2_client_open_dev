@@ -154,23 +154,23 @@ function ui.init(parent)
 	GUI:Text_enableOutline(Text_6, "#000000", 1)
 
 	-- Create Image_22
-	local Image_22 = GUI:Image_Create(Panel_2, "Image_22", 300.00, 510.00, "res/public/1900000668.png")
-	GUI:setContentSize(Image_22, 156, 32)
+	local Image_22 = GUI:Image_Create(Panel_2, "Image_22", 266.00, 510.00, "res/public/1900000668.png")
+	GUI:setContentSize(Image_22, 88, 32)
 	GUI:setIgnoreContentAdaptWithSize(Image_22, false)
 	GUI:setAnchorPoint(Image_22, 0.50, 0.50)
 	GUI:setTouchEnabled(Image_22, false)
 	GUI:setTag(Image_22, 220)
 
 	-- Create Image_23
-	local Image_23 = GUI:Image_Create(Panel_2, "Image_23", 300.00, 510.00, "res/private/main/assist/1900000678.png")
-	GUI:setContentSize(Image_23, 158, 32)
+	local Image_23 = GUI:Image_Create(Panel_2, "Image_23", 266.00, 510.00, "res/private/main/assist/1900000678.png")
+	GUI:setContentSize(Image_23, 88, 32)
 	GUI:setIgnoreContentAdaptWithSize(Image_23, false)
 	GUI:setAnchorPoint(Image_23, 0.50, 0.50)
 	GUI:setTouchEnabled(Image_23, false)
 	GUI:setTag(Image_23, 224)
 
 	-- Create Text_itemNum
-	local Text_itemNum = GUI:Text_Create(Panel_2, "Text_itemNum", 230.00, 500.00, 16, "#ffffff", [[222222000000]])
+	local Text_itemNum = GUI:Text_Create(Panel_2, "Text_itemNum", 230.00, 500.00, 16, "#ffffff", [[22222]])
 	GUI:setTouchEnabled(Text_itemNum, false)
 	GUI:setTag(Text_itemNum, 228)
 	GUI:Text_enableOutline(Text_itemNum, "#000000", 1)
@@ -462,5 +462,11 @@ function ui.init(parent)
 	GUI:setAnchorPoint(Button_9, 0.50, 0.50)
 	GUI:setTouchEnabled(Button_9, true)
 	GUI:setTag(Button_9, 287)
+
+	-- Create Text_limitNum
+	local Text_limitNum = GUI:Text_Create(Panel_2, "Text_limitNum", 316.00, 501.00, 16, "#ffffff", [[X 1000]])
+	GUI:setTouchEnabled(Text_limitNum, false)
+	GUI:setTag(Text_limitNum, 229)
+	GUI:Text_enableOutline(Text_limitNum, "#000000", 1)
 end
 return ui

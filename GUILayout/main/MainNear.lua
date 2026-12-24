@@ -106,13 +106,13 @@ function MainNear.Init()
 end
 
 function MainNear.InitUI()
-    local btnType = MainNear._ui["Button_type"..MainNear._type]
-    if not btnType then
-        return false
-    end
-
     for i = 1, MainNear._type do
-        local btn = GUI:Clone(btnType)
+        local cellFile = string.format("main/main_near_type%s_btn_cell", MainNear._type)
+        local btn = GUI:LoadExportEx2(cellFile, "Button_type_cell")
+        if not btn then
+            return false
+        end
+
         GUI:ListView_pushBackCustomItem(MainNear._listTitles, btn)
 
         GUI:setVisible(btn, true)

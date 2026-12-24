@@ -356,6 +356,7 @@ function MainSkill.OnClickSkillEvent(skillID)
         if skillID == 0 and MainSkill._comboSkillID then
             skillID = MainSkill._comboSkillID
             MainSkill._comboSkillID = nil
+            SL:SetValue("CUR_COMBO_LAUNCH_SKILL_INDEX", 1)
         end
         SL:OnLaunchSkill(skillID) 
     end

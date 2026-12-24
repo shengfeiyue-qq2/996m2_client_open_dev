@@ -23,7 +23,7 @@ function ui.init(parent)
 	GUI:setTag(Image_bottom, 74)
 
 	-- Create Input
-	local Input = GUI:TextInput_Create(Image_bottom, "Input", 3.00, 2.00, 600.00, 25.00, 12)
+	local Input = GUI:TextInput_Create(Image_bottom, "Input", 5.00, 0.00, 600.00, 24.00, 12)
 	GUI:TextInput_setString(Input, "")
 	GUI:TextInput_setPlaceHolder(Input, "请输入行会聊天内容")
 	GUI:TextInput_setFontColor(Input, "#ffffff")

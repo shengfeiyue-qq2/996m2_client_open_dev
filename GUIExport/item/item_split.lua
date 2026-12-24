@@ -21,7 +21,7 @@ function ui.init(parent)
 	GUI:setTag(Panel_1, 8)
 
 	-- Create Text_1
-	local Text_1 = GUI:Text_Create(Panel_1, "Text_1", 86.00, 105.00, 18, "#ffffff", [[拆分数量: ]])
+	local Text_1 = GUI:Text_Create(Panel_1, "Text_1", 86.00, 104.00, 18, "#ffffff", [[拆分数量: ]])
 	GUI:setChineseName(Text_1, "物品拆分_拆分数量_文本")
 	GUI:setAnchorPoint(Text_1, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_1, false)
@@ -29,8 +29,8 @@ function ui.init(parent)
 	GUI:Text_enableOutline(Text_1, "#000000", 1)
 
 	-- Create Image_2
-	local Image_2 = GUI:Image_Create(Panel_1, "Image_2", 235.00, 105.00, "res/public/1900000668.png")
-	GUI:setContentSize(Image_2, 100, 31)
+	local Image_2 = GUI:Image_Create(Panel_1, "Image_2", 236.00, 104.00, "res/public/1900000668.png")
+	GUI:setContentSize(Image_2, 100, 32)
 	GUI:setIgnoreContentAdaptWithSize(Image_2, false)
 	GUI:setChineseName(Image_2, "物品拆分_输入背景框")
 	GUI:setAnchorPoint(Image_2, 0.50, 0.50)
@@ -38,7 +38,7 @@ function ui.init(parent)
 	GUI:setTag(Image_2, 11)
 
 	-- Create Text_input
-	local Text_input = GUI:TextInput_Create(Panel_1, "Text_input", 235.00, 105.00, 100.00, 20.00, 18)
+	local Text_input = GUI:TextInput_Create(Panel_1, "Text_input", 236.00, 104.00, 96.00, 20.00, 18)
 	GUI:TextInput_setString(Text_input, "")
 	GUI:TextInput_setFontColor(Text_input, "#ffffff")
 	GUI:TextInput_setMaxLength(Text_input, 10)
@@ -48,7 +48,7 @@ function ui.init(parent)
 	GUI:setTag(Text_input, 12)
 
 	-- Create Button_reduce
-	local Button_reduce = GUI:Button_Create(Panel_1, "Button_reduce", 158.00, 105.00, "res/public/1900000620.png")
+	local Button_reduce = GUI:Button_Create(Panel_1, "Button_reduce", 158.00, 104.00, "res/public/1900000620.png")
 	GUI:Button_loadTexturePressed(Button_reduce, "res/public/1900000620_1.png")
 	GUI:Button_setScale9Slice(Button_reduce, 15, 13, 11, 9)
 	GUI:setContentSize(Button_reduce, 35, 35)
@@ -66,7 +66,7 @@ function ui.init(parent)
 	local Button_ok = GUI:Button_Create(Panel_1, "Button_ok", 203.00, 48.00, "res/public/1900000662.png")
 	GUI:Button_loadTexturePressed(Button_ok, "res/public/1900000663.png")
 	GUI:Button_setScale9Slice(Button_ok, 15, 15, 11, 11)
-	GUI:setContentSize(Button_ok, 115, 37)
+	GUI:setContentSize(Button_ok, 114, 38)
 	GUI:setIgnoreContentAdaptWithSize(Button_ok, false)
 	GUI:Button_setTitleText(Button_ok, "拆分")
 	GUI:Button_setTitleColor(Button_ok, "#f8e6c6")
@@ -78,7 +78,7 @@ function ui.init(parent)
 	GUI:setTag(Button_ok, 17)
 
 	-- Create Button_add
-	local Button_add = GUI:Button_Create(Panel_1, "Button_add", 312.00, 105.00, "res/public/1900000621.png")
+	local Button_add = GUI:Button_Create(Panel_1, "Button_add", 312.00, 104.00, "res/public/1900000621.png")
 	GUI:Button_loadTexturePressed(Button_add, "res/public/1900000621_1.png")
 	GUI:Button_setScale9Slice(Button_add, 15, 13, 11, 9)
 	GUI:setContentSize(Button_add, 35, 35)
@@ -93,7 +93,7 @@ function ui.init(parent)
 	GUI:setTag(Button_add, 14)
 
 	-- Create Text_name
-	local Text_name = GUI:Text_Create(Panel_1, "Text_name", 203.00, 227.00, 20, "#ffffff", [[地狱火]])
+	local Text_name = GUI:Text_Create(Panel_1, "Text_name", 203.00, 228.00, 20, "#ffffff", [[地狱火]])
 	GUI:setChineseName(Text_name, "物品拆分_物品名称_文本")
 	GUI:setAnchorPoint(Text_name, 0.50, 0.50)
 	GUI:setTouchEnabled(Text_name, false)
@@ -101,7 +101,7 @@ function ui.init(parent)
 	GUI:Text_enableOutline(Text_name, "#000000", 1)
 
 	-- Create Node_goods
-	local Node_goods = GUI:Node_Create(Panel_1, "Node_goods", 203.00, 175.00)
+	local Node_goods = GUI:Node_Create(Panel_1, "Node_goods", 203.00, 176.00)
 	GUI:setChineseName(Node_goods, "物品拆分_物品")
 	GUI:setAnchorPoint(Node_goods, 0.50, 0.50)
 	GUI:setTag(Node_goods, 16)

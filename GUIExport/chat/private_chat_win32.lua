@@ -101,7 +101,7 @@ function ui.init(parent)
 	GUI:setTag(Image_inputbg, 79)
 
 	-- Create TextField_1
-	local TextField_1 = GUI:TextInput_Create(Image_inputbg, "TextField_1", 144.00, 12.00, 282.00, 22.00, 12)
+	local TextField_1 = GUI:TextInput_Create(Image_inputbg, "TextField_1", 145.00, 10.00, 280.00, 22.00, 12)
 	GUI:TextInput_setString(TextField_1, "")
 	GUI:TextInput_setPlaceHolder(TextField_1, "输入自动回复内容")
 	GUI:TextInput_setFontColor(TextField_1, "#ffffff")

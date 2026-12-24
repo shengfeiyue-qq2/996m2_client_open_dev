@@ -82,6 +82,7 @@ function ui.init(parent)
 	local Image_sort_s = GUI:Image_Create(Text_1_2_1, "Image_sort_s", 32.00, -2.00, "res/public/btn_szjm_01_3.png")
 	GUI:setTouchEnabled(Image_sort_s, true)
 	GUI:setTag(Image_sort_s, -1)
+	GUI:setVisible(Image_sort_s, false)
 
 	-- Create Text_1_2_2
 	local Text_1_2_2 = GUI:Text_Create(Panel_items, "Text_1_2_2", 348.00, 338.00, 12, "#ffffff", [[日期]])

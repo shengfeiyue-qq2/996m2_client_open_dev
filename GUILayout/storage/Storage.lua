@@ -229,7 +229,20 @@ function Storage.UpdateItemList(page)
 
     local itemDataList = {}
     if Storage._isBig then
-        itemDataList = SL:GetValue("NPC_STORAGE_DATA")
+        local storageData = SL:GetValue("NPC_STORAGE_DATA")
+        local posList = {}
+        -- 真实仓库位置排序升序
+        for k, v in pairs(storageData) do
+            posList[#posList + 1] = {pos = k, data = v}
+        end
+
+        table.sort(posList, function(a, b)
+            return a.pos < b.pos
+        end)
+        for _, item in ipairs(posList) do
+            table.insert(itemDataList, item.data)
+        end
+
     else
         itemDataList = SL:GetValue("NPC_STORAGE_DATA_BY_PAGE", Storage._selPage)
     end
@@ -241,8 +254,8 @@ function Storage.UpdateItemList(page)
     Storage._resetList = false
 
     local pos = 1
-    for _, data in pairs(itemDataList) do
-        if pos > Storage._selPage * Storage._PerPageNum then
+    for _, data in ipairs(itemDataList) do
+        if pos > Storage._PerPageNum then
             break
         end
 

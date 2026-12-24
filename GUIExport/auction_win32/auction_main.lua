@@ -58,7 +58,7 @@ function ui.init(parent)
 	GUI:setTag(ListView_group, 59)
 
 	-- Create Panel_search
-	local Panel_search = GUI:Layout_Create(FrameLayout, "Panel_search", 624.00, 385.00, 200.00, 35.00, false)
+	local Panel_search = GUI:Layout_Create(FrameLayout, "Panel_search", 624.00, 385.00, 200.00, 36.00, false)
 	GUI:setChineseName(Panel_search, "拍卖行主窗体_搜索组合")
 	GUI:setAnchorPoint(Panel_search, 1.00, 0.00)
 	GUI:setTouchEnabled(Panel_search, true)
@@ -66,13 +66,15 @@ function ui.init(parent)
 
 	-- Create Image_1
 	local Image_1 = GUI:Image_Create(Panel_search, "Image_1", 20.00, 16.00, "res/public/btn_szjm_02.png")
+	GUI:setContentSize(Image_1, 26, 26)
+	GUI:setIgnoreContentAdaptWithSize(Image_1, false)
 	GUI:setChineseName(Image_1, "拍卖行主窗体_查询_装饰图")
 	GUI:setAnchorPoint(Image_1, 0.50, 0.50)
 	GUI:setTouchEnabled(Image_1, false)
 	GUI:setTag(Image_1, 29)
 
 	-- Create ImageView
-	local ImageView = GUI:Image_Create(Panel_search, "ImageView", 32.00, 17.00, "res/public/1900000668.png")
+	local ImageView = GUI:Image_Create(Panel_search, "ImageView", 32.00, 18.00, "res/public/1900000668.png")
 	GUI:Image_setScale9Slice(ImageView, 52, 52, 12, 8)
 	GUI:setContentSize(ImageView, 104, 28)
 	GUI:setIgnoreContentAdaptWithSize(ImageView, false)
@@ -82,7 +84,7 @@ function ui.init(parent)
 	GUI:setTag(ImageView, -1)
 
 	-- Create SearchInput
-	local SearchInput = GUI:TextInput_Create(Panel_search, "SearchInput", 35.00, 17.00, 100.00, 20.00, 12)
+	local SearchInput = GUI:TextInput_Create(Panel_search, "SearchInput", 35.00, 18.00, 100.00, 20.00, 12)
 	GUI:TextInput_setString(SearchInput, "")
 	GUI:TextInput_setPlaceHolder(SearchInput, "请输入物品名")
 	GUI:TextInput_setFontColor(SearchInput, "#ffffff")
@@ -93,11 +95,11 @@ function ui.init(parent)
 	GUI:setTag(SearchInput, 30)
 
 	-- Create Button_confirm
-	local Button_confirm = GUI:Button_Create(Panel_search, "Button_confirm", 170.00, 17.00, "res/public/btn_fanye_03.png")
+	local Button_confirm = GUI:Button_Create(Panel_search, "Button_confirm", 170.00, 18.00, "res/public/btn_fanye_03.png")
 	GUI:Button_loadTexturePressed(Button_confirm, "res/public/btn_fanye_03_1.png")
 	GUI:Button_loadTextureDisabled(Button_confirm, "Default/Button_Disable.png")
 	GUI:Button_setScale9Slice(Button_confirm, 15, 15, 12, 10)
-	GUI:setContentSize(Button_confirm, 63, 29)
+	GUI:setContentSize(Button_confirm, 64, 30)
 	GUI:setIgnoreContentAdaptWithSize(Button_confirm, false)
 	GUI:Button_setTitleText(Button_confirm, "")
 	GUI:Button_setTitleColor(Button_confirm, "#f8e6c6")
@@ -109,7 +111,7 @@ function ui.init(parent)
 	GUI:setTag(Button_confirm, 31)
 
 	-- Create Text
-	local Text = GUI:Text_Create(Button_confirm, "Text", 32.00, 13.00, 14, "#f8e6c6", [[确 认]])
+	local Text = GUI:Text_Create(Button_confirm, "Text", 32.00, 15.00, 14, "#f8e6c6", [[确 认]])
 	GUI:setChineseName(Text, "拍卖行主窗体_确认_文本")
 	GUI:setAnchorPoint(Text, 0.50, 0.50)
 	GUI:setTouchEnabled(Text, false)

@@ -3630,7 +3630,8 @@ function GUIFunction:CheckLaunchComboSkill()
     end
 
     local isAttackState = SL:GetValue("IS_PC_OPER_MODE") and SL:GetValue("ATTACK_STATE") or false
-    if not isAttackState and not SL:GetValue("BATTLE_IS_AUTO_LOCK_STATE") and not SL:GetValue("BATTLE_IS_AFK") and not SL:GetValue("BATTLE_IS_AUTO_FIGHT_STATE") then
+    if not SL:GetValue("CUR_COMBO_LAUNCH_SKILL_INDEX") 
+      and not isAttackState and not SL:GetValue("BATTLE_IS_AUTO_LOCK_STATE") and not SL:GetValue("BATTLE_IS_AFK") and not SL:GetValue("BATTLE_IS_AUTO_FIGHT_STATE") then
         return false
     end
 
@@ -3773,6 +3774,12 @@ function GUIFunction:CheckLaunchLockSkill()
     end
 
     if not SL:GetValue("ACTOR_IS_VALID", targetID) then
+        SL:SetValue("SELECT_SHIFT_ATTACK_ID", nil)
+        return false
+    end
+
+    -- 已忽略的目标不再发起锁定攻击
+    if SL:GetValue("ACTOR_IS_IGNORED", targetID) then
         SL:SetValue("SELECT_SHIFT_ATTACK_ID", nil)
         return false
     end
@@ -4159,6 +4166,11 @@ function GUIFunction:OnCheckInputMoveFunc()
         isInputMove = moveDir ~= SLDefine.Direction.INVALID
         if isInputMove then
             moveType = GUIDefine.InputMoveType.JOYSTICK
+
+            -- 摇杆输入移动 取消攻击
+            if SL:GetValue("SETTING_ENABLED", SLDefine.SETTINGID.SETTING_IDX_ROCKER_CANCEL_ATTACK) == 1 then
+                SL:ClearAutoLockAttack()
+            end
         end
     end
 

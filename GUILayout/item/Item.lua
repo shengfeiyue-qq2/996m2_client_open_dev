@@ -376,8 +376,8 @@ function Item:SetItemEffect()
         return false
     end
 
-    local sEffect = self._itemData.sEffect
-    local bEffect = self._itemData.bEffect
+    local sEffect = self._itemData.sEffect or ""
+    local bEffect = self._itemData.bEffect or ""
     local newEffect = tostring(self._itemData.newEffect or "")
     local showEffect = string.len(newEffect) > 0 and newEffect or (self._showModelEffect and sEffect or bEffect)
 

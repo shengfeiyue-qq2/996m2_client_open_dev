@@ -83,7 +83,7 @@ function ui.init(parent)
 	GUI:setTag(Image_notice, 40)
 
 	-- Create EditInput
-	local EditInput = GUI:TextInput_Create(PMainUI, "EditInput", 460.00, 257.00, 260.00, 142.00, 13)
+	local EditInput = GUI:TextInput_Create(PMainUI, "EditInput", 460.00, 254.00, 260.00, 142.00, 13)
 	GUI:TextInput_setString(EditInput, "")
 	GUI:TextInput_setFontColor(EditInput, "#ffffff")
 	GUI:TextInput_setMaxLength(EditInput, 100)

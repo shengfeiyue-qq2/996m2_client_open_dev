@@ -2,7 +2,7 @@ FriendAddBlacklist = {}
 
 function FriendAddBlacklist.main()
     local parent = GUI:Win_Create(UIConst.LAYERID.FriendAddBlacklistGUI, 0, 0, 0, 0, false, false, true, true)
-    GUI:LoadExport(parent, "social/friend/friend_addblacklist")
+    GUI:LoadExport(parent, SL:GetValue("IS_PC_OPER_MODE") and "social/friend/friend_addblacklist_win32" or "social/friend/friend_addblacklist")
     FriendAddBlacklist._ui = GUI:ui_delegate(parent)
 
     local posX = SL:GetValue("SCREEN_WIDTH") / 2

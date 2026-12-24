@@ -1,6 +1,7 @@
 local SkillLaunch = {}
 
 local SharedInputMoveTab = {}
+local SharedInputLaunchData = {}
 
 local isFarMovePointsLimit = 30    -- 远距离寻路路径点限制
 
@@ -421,6 +422,21 @@ function SkillLaunch.CheckAttackRange(skillID, param)
             -- check path points
             local pathPoints = SL:GetValue("MAP_CURRENT_PATH_INDEX")
             if pathPoints == 0 then
+                -- 目标在原地一圈(相邻格)内: 不忽略不清目标 降级普攻原地攻击
+                local targetX = targetID and SL:GetValue("ACTOR_MAP_X", targetID)
+                local targetY = targetID and SL:GetValue("ACTOR_MAP_Y", targetID)
+                if targetID and targetX and targetY
+                    and GUIFunction:CalcMapDistance(srcX, srcY, targetX, targetY) <= 1 then
+                    SharedInputLaunchData.launchType = GUIDefine.LaunchType.AUTO
+                    SharedInputLaunchData.priority   = GUIDefine.LaunchPriority.SYSTEM
+                    SharedInputLaunchData.targetID    = targetID
+                    SharedInputLaunchData.skillID     = SKILL_ID_PuGong
+                    SharedInputLaunchData.destPosX    = targetX
+                    SharedInputLaunchData.destPosY    = targetY
+                    SL:InputLaunch(SharedInputLaunchData)
+                    return false
+                end
+
                 -- ignore target
                 if targetID and SL:GetValue("ACTOR_IS_VALID", targetID) then
                     if not SL:GetValue("ACTOR_IS_PAUSE_IGNORED", targetID) and not SL:GetValue("ACTOR_IS_IGNORED", targetID) then

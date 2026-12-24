@@ -89,7 +89,6 @@ function AutoUsePop.GetItem(name)
     GUI:LoadExport(tempNode, "auto_use_pop")
     item = GUI:getChildByName(tempNode, "Item")
     GUI:removeFromParent(item)
-    -- item = GUI:Clone(AutoUsePop._item)
     GUI:addChild(AutoUsePop._node, item)
     GUI:setName(item, name)
 

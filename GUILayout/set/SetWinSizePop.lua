@@ -67,6 +67,14 @@ function SetWinSizePop.InitUI()
     return true
 end
 
+function SetWinSizePop.CreateItemCell()
+    local tempWidget = GUI:Widget_Create(-1, "tempWidget", 0, 0)
+    GUI:LoadExport(tempWidget, "set/set_win_size_cell")
+    local itemCell = GUI:getChildByName(tempWidget, "Panel_item")
+    GUI:removeFromParent(itemCell)
+    return itemCell
+end
+
 function SetWinSizePop.InitShowList()
     GUI:setVisible(SetWinSizePop._ui.Panel_show, false)
     GUI:setVisible(SetWinSizePop._ui.Panel_item, false)
@@ -77,7 +85,7 @@ function SetWinSizePop.InitShowList()
     GUI:setContentSize(SetWinSizePop._ui.ListView_1, viewSize.width, viewheight)
     GUI:setPosition(SetWinSizePop._ui.ListView_1, viewSize.width / 2, viewheight)
     for i,v in ipairs(SetWinSizePop._resolutions) do
-        local item = GUI:Clone(SetWinSizePop._ui.Panel_item)
+        local item = SetWinSizePop.CreateItemCell()
         GUI:setVisible(item, true)
         local Text_1 = GUI:getChildByName(item, "Text_1")
         GUI:Text_setString(Text_1, v.width.."x" .. v.height)

@@ -1004,7 +1004,7 @@ SL:RegisterLUAEvent(LUA_EVENT_ENTER_WORLD, "GUIInit_KeyBoard", function()
                 return
             end
 
-            SL:RequestLaunchSkill(skillID)
+            SL:RequestLaunchSkill(skillID, {keepMove = true})
         end
         local function releaseCB()
             SL:ClearLaunchFirstSkill()
@@ -1030,7 +1030,7 @@ SL:RegisterLUAEvent(LUA_EVENT_ENTER_WORLD, "GUIInit_KeyBoard", function()
                 return
             end
 
-            SL:RequestLaunchSkill(skillID)
+            SL:RequestLaunchSkill(skillID, {keepMove = true})
         end
         local function releaseCB()
             SL:ClearLaunchFirstSkill()
@@ -1800,7 +1800,7 @@ SL:RegisterLUAEvent(LUA_EVENT_USER_INPUT_LAUNCH_SKILL , "GUIInit", function(data
         return
     end
 
-    SL:ClearAllInputState()
+    SL:ClearAllInputState(data)
 
     local skillID       = data.skillID
     local destPosX      = data.destPosX
@@ -2109,4 +2109,15 @@ end)
 
 SL:RegisterLUAEvent(LUA_EVENT_MAP_INFO_CHANGE, "GUIInit", function()
     removeAllPathFindEffects()
+end)
+
+-----------------------------------------------------------------------------
+-- 连击中断
+-- 死亡/切地图立即中断连击
+SL:RegisterLUAEvent(LUA_EVENT_MAIN_PLAYER_DIE, "GUIInit_Skill", function()
+    SL:SetValue("CUR_COMBO_LAUNCH_SKILL_INDEX", nil)
+end)
+
+SL:RegisterLUAEvent(LUA_EVENT_CHANGESCENE, "GUIInit_Skill", function()
+    SL:SetValue("CUR_COMBO_LAUNCH_SKILL_INDEX", nil)
 end)
