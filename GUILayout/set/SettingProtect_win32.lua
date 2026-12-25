@@ -283,7 +283,7 @@ function SettingProtect.CreateSelectInputClickCell(parent, data)
     GUI:Text_enableOutline(Text_empty, "#000000", 1)
 
     -- 输入框背景
-    local Image_2 = GUI:Image_Create(Panel_Layout, "Image_2", 89, 31, "res/private/new_setting/textBg.png")
+    local Image_2 = GUI:Image_Create(Panel_Layout, "Image_2", 90, 32, "res/private/new_setting/textBg.png")
     GUI:Image_setScale9Slice(Image_2, 33, 33, 9, 9)
     GUI:setContentSize(Image_2, 30, 28)
     GUI:setIgnoreContentAdaptWithSize(Image_2, false)
@@ -355,7 +355,7 @@ function SettingProtect.CreateSelectInputClickCell(parent, data)
         SettingProtect.ShowSelectSkill(data)
     end)
 
-    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 0, -2, 30, 26, 14)
+    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 0, 0, 30, 28, 14)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 2)
     GUI:TextInput_setInputMode(TextField_input, 2)
@@ -524,7 +524,7 @@ function SettingProtect.CreateInput2ClickCell(parent, data)
     GUI:Text_enableOutline(Text_desc_0, "#000000", 1)
 
     -- 输入框背景
-    local Image_2 = GUI:Image_Create(Panel_Layout, "Image_2", 105, 26, "res/private/new_setting/textBg.png")
+    local Image_2 = GUI:Image_Create(Panel_Layout, "Image_2", 105, 27, "res/private/new_setting/textBg.png")
     GUI:Image_setScale9Slice(Image_2, 9, 9, 9, 9)
     GUI:setContentSize(Image_2, 28, 28)
     GUI:setIgnoreContentAdaptWithSize(Image_2, false)
@@ -563,7 +563,7 @@ function SettingProtect.CreateInput2ClickCell(parent, data)
     local enable = values[1] == 1
     local count = values[2] or 0
     --输入框
-    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 12, 10, 24, 26, 14)
+    local TextField_input = GUI:TextInput_Create(Image_2, "TextField_input", 14, 14, 24, 24, 14)
     GUI:setAnchorPoint(TextField_input, 0.5, 0.5)
     GUI:TextInput_setTextHorizontalAlignment(TextField_input, 1)
     GUI:TextInput_setMaxLength(TextField_input, 3)
@@ -649,7 +649,7 @@ function SettingProtect.CreateClickProgressSelectCell(parent, data)
     -- 配置背景
     local Image_2 = GUI:Image_Create(Panel_Layout, "Image_2", 257, 20, "res/private/new_setting/textBg.png")
     GUI:Image_setScale9Slice(Image_2, 33, 33, 9, 9)
-    GUI:setContentSize(Image_2, 49, 28)
+    GUI:setContentSize(Image_2, 50, 28)
     GUI:setIgnoreContentAdaptWithSize(Image_2, false)
     GUI:setAnchorPoint(Image_2, 0.5, 0.5)
     GUI:setTouchEnabled(Image_2, true)

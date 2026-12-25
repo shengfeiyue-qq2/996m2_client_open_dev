@@ -52,7 +52,7 @@ function ui.init(parent)
 	GUI:setTag(Image_field_friend_search, 72)
 
 	-- Create TextField_friend_search
-	local TextField_friend_search = GUI:TextInput_Create(Image_field_friend_search, "TextField_friend_search", 92.00, 14.00, 174.00, 22.00, 12)
+	local TextField_friend_search = GUI:TextInput_Create(Image_field_friend_search, "TextField_friend_search", 92.00, 15.00, 174.00, 16.00, 12)
 	GUI:TextInput_setString(TextField_friend_search, "")
 	GUI:TextInput_setPlaceHolder(TextField_friend_search, "输入玩家昵称")
 	GUI:TextInput_setFontColor(TextField_friend_search, "#ffffff")

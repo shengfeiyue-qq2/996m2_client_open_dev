@@ -128,7 +128,7 @@ function ui.init(parent)
 	GUI:setTag(Image_inputBg, 86)
 
 	-- Create input_num
-	local input_num = GUI:TextInput_Create(Panel_item, "input_num", 115.00, 132.00, 46.00, 22.00, 14)
+	local input_num = GUI:TextInput_Create(Panel_item, "input_num", 115.00, 135.00, 46.00, 22.00, 14)
 	GUI:TextInput_setString(input_num, "1")
 	GUI:TextInput_setFontColor(input_num, "#ffffff")
 	GUI:TextInput_setMaxLength(input_num, 4)

@@ -210,6 +210,9 @@ function LoginAccount.InitLogin()
     GUI:TextInput_setPlaceholderFontColor(LoginAccount._ui.TextField_username, LoginAccount._placeHolderColor)
     GUI:TextInput_setPlaceholderFontColor(LoginAccount._ui.TextField_password, LoginAccount._placeHolderColor)
 
+    GUI:TextInput_setInputMode(LoginAccount._ui.TextField_username, 6)
+    GUI:TextInput_setInputMode(LoginAccount._ui.TextField_password, 6)
+
     local inputList = {}
     table.insert(inputList, LoginAccount._ui.TextField_username)
     table.insert(inputList, LoginAccount._ui.TextField_password)
@@ -236,6 +239,9 @@ function LoginAccount.InitLoginByPhone()
 
     GUI:TextInput_setPlaceholderFontColor(LoginAccount._ui.TextField_phoneId, LoginAccount._placeHolderColor)
     GUI:TextInput_setPlaceholderFontColor(LoginAccount._ui.TextField_authcode, LoginAccount._placeHolderColor)
+
+    GUI:TextInput_setInputMode(LoginAccount._ui.TextField_phoneId, 6)
+    GUI:TextInput_setInputMode(LoginAccount._ui.TextField_authcode, 6)
 
     local inputList = {}
     table.insert(inputList, LoginAccount._ui.TextField_phoneId)
@@ -374,6 +380,12 @@ function LoginAccount.ShowRegister()
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_question, LoginAccount._placeHolderColor)
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_answer, LoginAccount._placeHolderColor)
 
+    GUI:TextInput_setInputMode(ui.TextField_username, 6)
+    GUI:TextInput_setInputMode(ui.TextField_password, 6)
+    GUI:TextInput_setInputMode(ui.TextField_password_confirm, 6)
+    GUI:TextInput_setInputMode(ui.TextField_question, 6)
+    GUI:TextInput_setInputMode(ui.TextField_answer, 6)
+
     GUI:TextInput_setInputFlag(ui.TextField_password, 0)
     GUI:TextInput_setInputFlag(ui.TextField_password_confirm, 0)
 
@@ -493,6 +505,13 @@ function LoginAccount.ShowChangeQuestion()
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_answer, LoginAccount._placeHolderColor)
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_question_new, LoginAccount._placeHolderColor)
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_answer_new, LoginAccount._placeHolderColor)
+
+    GUI:TextInput_setInputMode(ui.TextField_username, 6)
+    GUI:TextInput_setInputMode(ui.TextField_password, 6)
+    GUI:TextInput_setInputMode(ui.TextField_question, 6)
+    GUI:TextInput_setInputMode(ui.TextField_answer, 6)
+    GUI:TextInput_setInputMode(ui.TextField_question_new, 6)
+    GUI:TextInput_setInputMode(ui.TextField_answer_new, 6)
 
     GUI:TextInput_setInputFlag(ui.TextField_password, 0)
 
@@ -617,6 +636,11 @@ function LoginAccount.ShowChangePassword()
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_password, LoginAccount._placeHolderColor)
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_question, LoginAccount._placeHolderColor)
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_answer, LoginAccount._placeHolderColor)
+
+    GUI:TextInput_setInputMode(ui.TextField_username, 6)
+    GUI:TextInput_setInputMode(ui.TextField_question, 6)
+    GUI:TextInput_setInputMode(ui.TextField_answer, 6)
+    GUI:TextInput_setInputMode(ui.TextField_password, 6)
 
     GUI:TextInput_setInputFlag(ui.TextField_password, 0)
 
@@ -762,6 +786,8 @@ function LoginAccount.ShowChangePasswordByPhone()
     
     GUI:TextInput_setInputMode(ui.TextField_phone, 3)
     GUI:TextInput_setInputMode(ui.TextField_authcode, 3)
+    GUI:TextInput_setInputMode(ui.TextField_username, 6)
+    GUI:TextInput_setInputMode(ui.TextField_password, 6)
     GUI:TextInput_setInputFlag(ui.TextField_password, 0)
 
     local inputList = {}
@@ -869,6 +895,9 @@ function LoginAccount.ShowBindPhone()
     
     GUI:TextInput_setInputMode(ui.TextField_phone, 3)
     GUI:TextInput_setInputMode(ui.TextField_authcode, 3)
+    GUI:TextInput_setInputMode(ui.TextField_username, 6)
+    GUI:TextInput_setInputMode(ui.TextField_question, 6)
+    GUI:TextInput_setInputMode(ui.TextField_answer, 6)
 
     local inputList = {}
     table.insert(inputList, ui.TextField_username)
@@ -997,6 +1026,7 @@ function LoginAccount.ShowChangePhone()
     GUI:TextInput_setInputMode(ui.TextField_authcode, 3)
     GUI:TextInput_setInputMode(ui.TextField_phone_new, 3)
     GUI:TextInput_setInputMode(ui.TextField_authcode_new, 3)
+    GUI:TextInput_setInputMode(ui.TextField_username, 6)
 
 
     local inputList = {}
@@ -1124,6 +1154,9 @@ function LoginAccount.ShowIdentifyID(cannotClose)
 
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_name, LoginAccount._placeHolderColor)
     GUI:TextInput_setPlaceholderFontColor(ui.TextField_IDnumber, LoginAccount._placeHolderColor)
+
+    GUI:TextInput_setInputMode(ui.TextField_name, 6)
+    GUI:TextInput_setInputMode(ui.TextField_IDnumber, 6)
 
     local inputList = {}
     table.insert(inputList, ui.TextField_name)

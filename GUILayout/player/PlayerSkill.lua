@@ -251,7 +251,7 @@ function PlayerSkill.RegisterNodeMovable(skillID, deleteChange)
     else
         if PlayerSkill._moveIconCells[skillID] and not deleteChange then
             PlayerSkill._moveIconCells[skillID] = nil
-            SL:onLUAEvent(LUA_EVENT_SKILL_DEL_TO_UI_WIN32, {skill = skillID})
+            SL:onLUAEvent(LUA_EVENT_SKILL_DEL_TO_UI_WIN32, skillID)
         end
     end
 end

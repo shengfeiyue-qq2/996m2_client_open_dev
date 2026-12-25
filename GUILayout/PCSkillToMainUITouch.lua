@@ -68,6 +68,9 @@ end
 
 -- 删除主界面技能按钮
 function PCSkillToMainUI.OnDelSkillToUI(skillID)
+    if type(skillID) == "table" then
+        skillID = skillID.skill
+    end
     skillID = tonumber(skillID)
 	if not skillID then
 		return

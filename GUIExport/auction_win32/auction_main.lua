@@ -84,7 +84,7 @@ function ui.init(parent)
 	GUI:setTag(ImageView, -1)
 
 	-- Create SearchInput
-	local SearchInput = GUI:TextInput_Create(Panel_search, "SearchInput", 35.00, 18.00, 100.00, 20.00, 12)
+	local SearchInput = GUI:TextInput_Create(Panel_search, "SearchInput", 35.00, 18.00, 100.00, 16.00, 12)
 	GUI:TextInput_setString(SearchInput, "")
 	GUI:TextInput_setPlaceHolder(SearchInput, "请输入物品名")
 	GUI:TextInput_setFontColor(SearchInput, "#ffffff")

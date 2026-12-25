@@ -631,6 +631,7 @@ function LoginRolePanel.ShowCreateRole()
         GUI:delayTouchEnabled(ui.Button_rand)
         SL:RequestLoginRandRoleName(LoginRolePanel._createJob, LoginRolePanel._createSex)
     end)
+    GUI:TextInput_setInputMode(ui.TextInput_name, 6)
     GUI:TextInput_addOnEvent(ui.TextInput_name, function(_, eventType)
         if eventType == 2 then
             if SL:GetValue("M2_FORBID_NAME", true) then

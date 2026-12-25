@@ -70,7 +70,7 @@ function ui.init(parent)
 	GUI:setTag(ImageView, -1)
 
 	-- Create SearchInput
-	local SearchInput = GUI:TextInput_Create(Panel_search, "SearchInput", 40.00, 18.00, 100.00, 20.00, 12)
+	local SearchInput = GUI:TextInput_Create(Panel_search, "SearchInput", 40.00, 18.00, 100.00, 16.00, 12)
 	GUI:TextInput_setString(SearchInput, "")
 	GUI:TextInput_setPlaceHolder(SearchInput, "请输入物品名")
 	GUI:TextInput_setFontColor(SearchInput, "#ffffff")
@@ -193,7 +193,7 @@ function ui.init(parent)
 	GUI:setTag(Image_bg, -1)
 
 	-- Create Input_single
-	local Input_single = GUI:TextInput_Create(Text_4, "Input_single", 67.00, -2.00, 146.00, 22.00, 16)
+	local Input_single = GUI:TextInput_Create(Text_4, "Input_single", 67.00, -1.00, 146.00, 22.00, 16)
 	GUI:TextInput_setString(Input_single, "")
 	GUI:TextInput_setFontColor(Input_single, "#ffffff")
 	GUI:setTouchEnabled(Input_single, true)
@@ -214,7 +214,7 @@ function ui.init(parent)
 	GUI:setTag(Image_bg, -1)
 
 	-- Create Input_num
-	local Input_num = GUI:TextInput_Create(Text_5, "Input_num", 67.00, -4.00, 146.00, 22.00, 16)
+	local Input_num = GUI:TextInput_Create(Text_5, "Input_num", 67.00, -3.00, 146.00, 22.00, 16)
 	GUI:TextInput_setString(Input_num, "")
 	GUI:TextInput_setFontColor(Input_num, "#ffffff")
 	GUI:setTouchEnabled(Input_num, true)
@@ -235,7 +235,7 @@ function ui.init(parent)
 	GUI:setTag(Image_bg, -1)
 
 	-- Create Input_min_num
-	local Input_min_num = GUI:TextInput_Create(Text_6, "Input_min_num", 67.00, -4.00, 146.00, 22.00, 16)
+	local Input_min_num = GUI:TextInput_Create(Text_6, "Input_min_num", 67.00, -3.00, 146.00, 22.00, 16)
 	GUI:TextInput_setString(Input_min_num, "")
 	GUI:TextInput_setFontColor(Input_min_num, "#ffffff")
 	GUI:setTouchEnabled(Input_min_num, true)

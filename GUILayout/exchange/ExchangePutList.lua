@@ -98,7 +98,6 @@ function ExchangePutList.CreatePutCell(parent, index)
             look = true
         })
         GUI:setAnchorPoint(itemShow, 0.5, 0.5)
-          dump(item)
         -- 名字
         local color = (item.Color and item.Color > 0) and item.Color
         local colorHex = color and SL:GetHexColorByStyleId(color) or

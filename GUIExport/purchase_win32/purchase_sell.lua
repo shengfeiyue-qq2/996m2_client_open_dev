@@ -178,7 +178,7 @@ function ui.init(parent)
 	GUI:setTag(Image_1_5, -1)
 
 	-- Create Input_sell
-	local Input_sell = GUI:TextInput_Create(Panel_1, "Input_sell", 150.00, 98.00, 114.00, 24.00, 12)
+	local Input_sell = GUI:TextInput_Create(Panel_1, "Input_sell", 150.00, 102.00, 114.00, 24.00, 12)
 	GUI:TextInput_setInputMode(Input_sell, 2)
 	GUI:TextInput_setString(Input_sell, "0")
 	GUI:TextInput_setFontColor(Input_sell, "#ffffff")

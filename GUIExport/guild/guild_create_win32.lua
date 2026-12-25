@@ -70,7 +70,7 @@ function ui.init(parent)
 	GUI:setTag(Input_bg, 117)
 
 	-- Create Input
-	local Input = GUI:TextInput_Create(PMainUI, "Input", 282.00, 199.00, 200.00, 24.00, 13)
+	local Input = GUI:TextInput_Create(PMainUI, "Input", 282.00, 200.00, 200.00, 20.00, 13)
 	GUI:TextInput_setString(Input, "")
 	GUI:TextInput_setPlaceHolder(Input, "请输入行会名")
 	GUI:TextInput_setFontColor(Input, "#ffffff")
